@@ -1,0 +1,211 @@
+{
+  "artifact_path": "1_analysis_object/tribom-verify/samples/smart-edge-camera/rootfs",
+  "unpack_status": "AUTOMATED_CONFIRMED",
+  "software": [
+    {
+      "name": "busybox",
+      "version": "1.35.0",
+      "source": "opkg",
+      "path": "usr/lib/opkg/status",
+      "license": "GPL-2.0-only",
+      "purl": "pkg:opkg/busybox@1.35.0-4",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "raw_name": "busybox",
+        "raw_version": "1.35.0-4"
+      }
+    },
+    {
+      "name": "dnsmasq",
+      "version": "2.78",
+      "source": "opkg",
+      "path": "usr/lib/opkg/status",
+      "license": "GPL-2.0-only",
+      "purl": "pkg:opkg/dnsmasq@2.78-1",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "raw_name": "dnsmasq",
+        "raw_version": "2.78-1"
+      }
+    },
+    {
+      "name": "mosquitto",
+      "version": "2.0.15",
+      "source": "opkg",
+      "path": "usr/lib/opkg/status",
+      "license": "EPL-2.0",
+      "purl": "pkg:opkg/mosquitto-ssl@2.0.15-1",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "raw_name": "mosquitto-ssl",
+        "raw_version": "2.0.15-1"
+      }
+    },
+    {
+      "name": "openssl",
+      "version": "1.0.2u",
+      "source": "opkg",
+      "path": "usr/lib/opkg/status",
+      "license": "OpenSSL",
+      "purl": "pkg:opkg/libopenssl1.0@1.0.2u-1",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "raw_name": "libopenssl1.0",
+        "raw_version": "1.0.2u-1"
+      }
+    }
+  ],
+  "crypto_assets": [
+    {
+      "asset_type": "protocol-config",
+      "name": "mosquitto.conf:TLSv1.1",
+      "path": "etc/mosquitto/mosquitto.conf",
+      "algorithm": "TLS",
+      "key_bits": null,
+      "signature_algorithm": null,
+      "protocol_version": "TLSv1.1",
+      "cipher_suites": [],
+      "not_after": null,
+      "is_expired": false,
+      "is_self_signed": false,
+      "is_deprecated": true,
+      "pqc_ready": false,
+      "provider_hint": "openssl",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {}
+    },
+    {
+      "asset_type": "certificate",
+      "name": "smart-edge-camera.local",
+      "path": "etc/ssl/camera.crt",
+      "algorithm": "RSA",
+      "key_bits": 1024,
+      "signature_algorithm": "sha1WithRSAEncryption",
+      "protocol_version": null,
+      "cipher_suites": [],
+      "not_after": "Jan  6 05:48:42 2027 GMT",
+      "is_expired": false,
+      "is_self_signed": true,
+      "is_deprecated": true,
+      "pqc_ready": false,
+      "provider_hint": null,
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "subject": "CN=smart-edge-camera.local",
+        "issuer": "CN=smart-edge-camera.local",
+        "is_ca_trust_root": false
+      }
+    },
+    {
+      "asset_type": "private-key",
+      "name": "camera.key",
+      "path": "etc/ssl/camera.key",
+      "algorithm": "PRIVATE-KEY",
+      "key_bits": null,
+      "signature_algorithm": null,
+      "protocol_version": null,
+      "cipher_suites": [],
+      "not_after": null,
+      "is_expired": false,
+      "is_self_signed": false,
+      "is_deprecated": true,
+      "pqc_ready": false,
+      "provider_hint": null,
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "hardcoded_private_key": true
+      }
+    }
+  ],
+  "ai_models": [
+    {
+      "name": "legacy_classifier.pkl",
+      "path": "opt/models/legacy_classifier.pkl",
+      "model_format": "pytorch-pickle",
+      "sha256": "48fc51f766e9c91b1202f8c59262e7b5b8950a4d117bd5a179ec662f3cb95a5d",
+      "size_bytes": 34,
+      "architecture": null,
+      "opset_version": null,
+      "producer": null,
+      "license": null,
+      "required_runtimes": [
+        "pytorch",
+        "scikit-learn"
+      ],
+      "unsafe_opcodes": [
+        "GLOBAL posix.system",
+        "REDUCE"
+      ],
+      "signature_paths": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "serialization": "pickle"
+      }
+    },
+    {
+      "name": "person_detect.onnx",
+      "path": "opt/models/person_detect.onnx",
+      "model_format": "onnx",
+      "sha256": "dbc6a6bca03764dcefbbfe9298e2d78d1de093b9ed461bc3c40950bb67bc8e1d",
+      "size_bytes": 24,
+      "architecture": null,
+      "opset_version": 18,
+      "producer": "pytorch",
+      "license": null,
+      "required_runtimes": [
+        "onnxruntime",
+        "openvino"
+      ],
+      "unsafe_opcodes": [],
+      "signature_paths": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "ir_version": 9,
+        "producer": "pytorch",
+        "producer_version": "2.3.0",
+        "opset_version": 18
+      }
+    },
+    {
+      "name": "wakeword_shadow.tflite",
+      "path": "opt/models/wakeword_shadow.tflite",
+      "model_format": "tflite",
+      "sha256": "5b1e06241657fa7caec34b82be7c2f5796da67a98665b55394689464d9476734",
+      "size_bytes": 20,
+      "architecture": null,
+      "opset_version": null,
+      "producer": null,
+      "license": null,
+      "required_runtimes": [
+        "tflite-runtime",
+        "tensorflow"
+      ],
+      "unsafe_opcodes": [],
+      "signature_paths": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "details": {
+        "tflite_magic": "TFL3"
+      }
+    }
+  ],
+  "ai_runtimes": [],
+  "detected_licenses": {
+    "busybox": [
+      "GPL-2.0-only"
+    ],
+    "dnsmasq": [
+      "GPL-2.0-only"
+    ],
+    "mosquitto": [
+      "EPL-2.0"
+    ],
+    "openssl": [
+      "OpenSSL"
+    ]
+  },
+  "encrypted_blobs": [],
+  "unverifiable_notes": [],
+  "manual_review_notes": [],
+  "file_count": 7,
+  "total_bytes": 1916
+}

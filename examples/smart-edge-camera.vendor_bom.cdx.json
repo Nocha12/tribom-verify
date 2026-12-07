@@ -1,0 +1,112 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "timestamp": "2026-12-07T00:00:00Z",
+    "tools": [
+      {
+        "name": "vendor-release-builder",
+        "version": "1.0"
+      }
+    ],
+    "component": {
+      "name": "smart-edge-camera-x1",
+      "version": "2.4.1",
+      "type": "device"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "sw-openssl",
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.15",
+      "purl": "pkg:opkg/libopenssl3@3.0.15-1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "sw-busybox",
+      "type": "library",
+      "name": "busybox",
+      "version": "1.35.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "sw-curl",
+      "type": "library",
+      "name": "curl",
+      "version": "8.7.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "cbom-tls13",
+      "type": "cryptographic-asset",
+      "name": "TLSv1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "tribom:provider",
+          "value": "sw-openssl"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ai-person",
+      "type": "machine-learning-model",
+      "name": "person_detect.onnx",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "properties": [
+        {
+          "name": "tribom:format",
+          "value": "onnx"
+        },
+        {
+          "name": "tribom:opset",
+          "value": "18"
+        },
+        {
+          "name": "tribom:signed",
+          "value": "true"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "cbom-tls13",
+      "dependsOn": [
+        "sw-openssl"
+      ]
+    }
+  ]
+}

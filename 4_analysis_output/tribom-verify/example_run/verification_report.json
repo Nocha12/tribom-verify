@@ -1,0 +1,739 @@
+{
+  "tool": "TriBOM-Verify",
+  "version": "0.1.0",
+  "artifact_path": "1_analysis_object/tribom-verify/samples/smart-edge-camera/rootfs",
+  "bom_paths": [
+    "1_analysis_object/tribom-verify/samples/smart-edge-camera/vendor_bom.cdx.json"
+  ],
+  "runtime_ms": 13.32,
+  "evidence_summary": {
+    "unpack_status": "AUTOMATED_CONFIRMED",
+    "files_scanned": 7,
+    "total_bytes": 1916,
+    "software_observed": 4,
+    "software_declared": 3,
+    "crypto_observed": 3,
+    "crypto_declared": 1,
+    "ai_models_observed": 3,
+    "ai_models_declared": 1,
+    "ai_runtimes_observed": 0
+  },
+  "epistemic_breakdown": {
+    "AUTOMATED_CONFIRMED": 33,
+    "MANUAL_REVIEW_REQUIRED": 1
+  },
+  "domain_breakdown": {
+    "SBOM": 13,
+    "CBOM": 9,
+    "AI-BOM": 5,
+    "CROSS-BOM": 7
+  },
+  "rule_counts": {
+    "S1": 2,
+    "S2": 1,
+    "S4": 2,
+    "S3": 1,
+    "S5": 7,
+    "C1": 3,
+    "C2": 2,
+    "C3": 1,
+    "C4": 2,
+    "C5": 1,
+    "A1": 2,
+    "A4": 1,
+    "A3": 1,
+    "A2": 1,
+    "X1": 1,
+    "X2": 3,
+    "X3": 2,
+    "X4": 1
+  },
+  "compliance": {
+    "ntia_sbom_score": 0.7143,
+    "nist_pqc_ready_ratio": 0.0,
+    "eu_cra_gaps": [
+      "NTIA/CRA SBOM minimum elements incomplete (71%)",
+      "Hardcoded private key violates EU CRA Annex I essential security requirements"
+    ],
+    "eu_ai_act_gaps": [
+      "Model 'person_detect.onnx' lacks Annex IV architecture/dataset/hash provenance"
+    ],
+    "summary": {
+      "ntia_checks_passed": 5,
+      "ntia_checks_total": 7,
+      "pqc_evaluated_assets": 3
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "S1",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Missing software component in SBOM: dnsmasq",
+      "description": "Device evidence (opkg) detected 'dnsmasq' (version 2.78), which is absent from the declared SBOM.",
+      "component": "dnsmasq",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": null,
+      "observed_value": "2.78",
+      "remediation": "Add 'dnsmasq' (version 2.78) with purl and SPDX license to the SBOM.",
+      "standards": [
+        "NTIA-Minimum-Elements",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S1",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Missing software component in SBOM: mosquitto",
+      "description": "Device evidence (opkg) detected 'mosquitto' (version 2.0.15), which is absent from the declared SBOM.",
+      "component": "mosquitto",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": null,
+      "observed_value": "2.0.15",
+      "remediation": "Add 'mosquitto' (version 2.0.15) with purl and SPDX license to the SBOM.",
+      "standards": [
+        "NTIA-Minimum-Elements",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S2",
+      "domain": "SBOM",
+      "severity": "MEDIUM",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Phantom software component in SBOM: curl",
+      "description": "SBOM declares 'curl' (8.7.1), but no matching package database entry, shared library, or binary signature was found on the device.",
+      "component": "curl",
+      "evidence_paths": [
+        "1_analysis_object/tribom-verify/samples/smart-edge-camera/vendor_bom.cdx.json"
+      ],
+      "declared_value": "8.7.1",
+      "observed_value": "absent",
+      "remediation": "Remove stale/phantom component 'curl' or provide build/static-linking provenance if embedded in a stripped binary.",
+      "standards": [
+        "NTIA-Minimum-Elements",
+        "JBomAudit-N-Class"
+      ]
+    },
+    {
+      "rule_id": "S4",
+      "domain": "SBOM",
+      "severity": "MEDIUM",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "License mismatch for busybox",
+      "description": "SBOM declares license ['MIT'] for 'busybox', contradicting device package/LICENSE evidence 'GPL-2.0-only'.",
+      "component": "busybox",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "MIT",
+      "observed_value": "GPL-2.0-only",
+      "remediation": "Reconcile license declaration for 'busybox' with upstream 'GPL-2.0-only'.",
+      "standards": [
+        "SPDX-3.0",
+        "Linux-Foundation-License-Compliance"
+      ]
+    },
+    {
+      "rule_id": "S3",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Software version mismatch for openssl",
+      "description": "SBOM declares 'openssl' version '3.0.15', whereas device evidence (opkg) reports '1.0.2u'.",
+      "component": "openssl",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "3.0.15",
+      "observed_value": "1.0.2u",
+      "remediation": "Update SBOM version for 'openssl' to '1.0.2u' and re-run vulnerability triage.",
+      "standards": [
+        "NTIA-Minimum-Elements",
+        "EU-CRA-Annex-I"
+      ]
+    },
+    {
+      "rule_id": "S4",
+      "domain": "SBOM",
+      "severity": "MEDIUM",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "License mismatch for openssl",
+      "description": "SBOM declares license ['Apache-2.0'] for 'openssl', contradicting device package/LICENSE evidence 'OpenSSL'.",
+      "component": "openssl",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "Apache-2.0",
+      "observed_value": "OpenSSL",
+      "remediation": "Reconcile license declaration for 'openssl' with upstream 'OpenSSL'.",
+      "standards": [
+        "SPDX-3.0",
+        "Linux-Foundation-License-Compliance"
+      ]
+    },
+    {
+      "rule_id": "S5",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "MANUAL_REVIEW_REQUIRED",
+      "title": "Vulnerable component busybox@1.35.0 (CVE-2022-28391)",
+      "description": "Observed 'busybox' version 1.35.0 is affected by CVE-2022-28391: Remote arbitrary command/terminal injection via netstat/nslookup (fixed in >= 1.35.1). Distro revision '1.35.0-4' may contain backported security fixes; confirm against opkg security tracker.",
+      "component": "busybox",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "1.35.0",
+      "observed_value": "1.35.0-4 (CVE-2022-28391)",
+      "remediation": "Upgrade 'busybox' to version >= 1.35.1 or confirm distro backport patch status.",
+      "standards": [
+        "FDA-524B",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S5",
+      "domain": "SBOM",
+      "severity": "CRITICAL",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Vulnerable component dnsmasq@2.78 (CVE-2017-14491)",
+      "description": "Observed 'dnsmasq' version 2.78 is affected by CVE-2017-14491: 2-byte heap-based buffer overflow in DNS response generation (fixed in >= 2.78.1).",
+      "component": "dnsmasq",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "undeclared",
+      "observed_value": "2.78-1 (CVE-2017-14491)",
+      "remediation": "Upgrade 'dnsmasq' to version >= 2.78.1 or confirm distro backport patch status.",
+      "standards": [
+        "FDA-524B",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S5",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Vulnerable component dnsmasq@2.78 (CVE-2020-25681)",
+      "description": "Observed 'dnsmasq' version 2.78 is affected by CVE-2020-25681: DNSpooq heap-based buffer overflow in DNSSEC validation (fixed in >= 2.83).",
+      "component": "dnsmasq",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "undeclared",
+      "observed_value": "2.78-1 (CVE-2020-25681)",
+      "remediation": "Upgrade 'dnsmasq' to version >= 2.83 or confirm distro backport patch status.",
+      "standards": [
+        "FDA-524B",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S5",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Vulnerable component dnsmasq@2.78 (CVE-2023-28450)",
+      "description": "Observed 'dnsmasq' version 2.78 is affected by CVE-2023-28450: Default EDNS0 UDP packet size enables DNS cache poisoning (fixed in >= 2.90).",
+      "component": "dnsmasq",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "undeclared",
+      "observed_value": "2.78-1 (CVE-2023-28450)",
+      "remediation": "Upgrade 'dnsmasq' to version >= 2.90 or confirm distro backport patch status.",
+      "standards": [
+        "FDA-524B",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S5",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Vulnerable component mosquitto@2.0.15 (CVE-2023-3592)",
+      "description": "Observed 'mosquitto' version 2.0.15 is affected by CVE-2023-3592: Memory leak via malformed MQTT v5 CONNECT packet (fixed in >= 2.0.16).",
+      "component": "mosquitto",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "undeclared",
+      "observed_value": "2.0.15-1 (CVE-2023-3592)",
+      "remediation": "Upgrade 'mosquitto' to version >= 2.0.16 or confirm distro backport patch status.",
+      "standards": [
+        "FDA-524B",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S5",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Vulnerable component mosquitto@2.0.15 (CVE-2023-28366)",
+      "description": "Observed 'mosquitto' version 2.0.15 is affected by CVE-2023-28366: Memory leak on QoS 2 publish flooding (fixed in >= 2.0.16).",
+      "component": "mosquitto",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "undeclared",
+      "observed_value": "2.0.15-1 (CVE-2023-28366)",
+      "remediation": "Upgrade 'mosquitto' to version >= 2.0.16 or confirm distro backport patch status.",
+      "standards": [
+        "FDA-524B",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "S5",
+      "domain": "SBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Vulnerable component openssl@1.0.2u (CVE-2022-0778)",
+      "description": "Observed 'openssl' version 1.0.2u is affected by CVE-2022-0778: Infinite loop in BN_mod_sqrt() parsing malformed X.509 certificates (fixed in >= 1.1.1n).",
+      "component": "openssl",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "3.0.15",
+      "observed_value": "1.0.2u-1 (CVE-2022-0778)",
+      "remediation": "Upgrade 'openssl' to version >= 1.1.1n or confirm distro backport patch status.",
+      "standards": [
+        "FDA-524B",
+        "EU-CRA-Annex-I",
+        "NIST-SP-800-218"
+      ]
+    },
+    {
+      "rule_id": "C1",
+      "domain": "CBOM",
+      "severity": "MEDIUM",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Undeclared cryptographic asset: mosquitto.conf:TLSv1.1 (protocol-config)",
+      "description": "Device contains cryptographic asset 'mosquitto.conf:TLSv1.1' (protocol-config, algorithm=TLS) at 'etc/mosquitto/mosquitto.conf' not listed in CBOM.",
+      "component": "mosquitto.conf:TLSv1.1",
+      "evidence_paths": [
+        "etc/mosquitto/mosquitto.conf"
+      ],
+      "declared_value": null,
+      "observed_value": "TLSv1.1",
+      "remediation": "Inventory 'mosquitto.conf:TLSv1.1' in CycloneDX 1.6 cryptoProperties.",
+      "standards": [
+        "CycloneDX-1.6-CBOM",
+        "OMB-M-23-02",
+        "NIST-IR-8547"
+      ]
+    },
+    {
+      "rule_id": "C1",
+      "domain": "CBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Undeclared cryptographic asset: smart-edge-camera.local (certificate)",
+      "description": "Device contains cryptographic asset 'smart-edge-camera.local' (certificate, algorithm=RSA) at 'etc/ssl/camera.crt' not listed in CBOM.",
+      "component": "smart-edge-camera.local",
+      "evidence_paths": [
+        "etc/ssl/camera.crt"
+      ],
+      "declared_value": null,
+      "observed_value": "RSA",
+      "remediation": "Inventory 'smart-edge-camera.local' in CycloneDX 1.6 cryptoProperties.",
+      "standards": [
+        "CycloneDX-1.6-CBOM",
+        "OMB-M-23-02",
+        "NIST-IR-8547"
+      ]
+    },
+    {
+      "rule_id": "C1",
+      "domain": "CBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Undeclared cryptographic asset: camera.key (private-key)",
+      "description": "Device contains cryptographic asset 'camera.key' (private-key, algorithm=PRIVATE-KEY) at 'etc/ssl/camera.key' not listed in CBOM.",
+      "component": "camera.key",
+      "evidence_paths": [
+        "etc/ssl/camera.key"
+      ],
+      "declared_value": null,
+      "observed_value": "PRIVATE-KEY",
+      "remediation": "Inventory 'camera.key' in CycloneDX 1.6 cryptoProperties.",
+      "standards": [
+        "CycloneDX-1.6-CBOM",
+        "OMB-M-23-02",
+        "NIST-IR-8547"
+      ]
+    },
+    {
+      "rule_id": "C2",
+      "domain": "CBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Deprecated cryptographic protocol/cipher in etc/mosquitto/mosquitto.conf",
+      "description": "Configuration 'etc/mosquitto/mosquitto.conf' enables deprecated protocol or cipher suite: TLSv1.1.",
+      "component": "mosquitto.conf:TLSv1.1",
+      "evidence_paths": [
+        "etc/mosquitto/mosquitto.conf"
+      ],
+      "declared_value": null,
+      "observed_value": "TLSv1.1",
+      "remediation": "Disable SSLv2/SSLv3/TLSv1.0/TLSv1.1 and weak ciphers (RC4/DES/3DES/MD5/SHA-1); enforce TLSv1.2+ with AEAD.",
+      "standards": [
+        "NIST-SP-800-52r2",
+        "CycloneDX-1.6-CBOM"
+      ]
+    },
+    {
+      "rule_id": "C2",
+      "domain": "CBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Deprecated certificate signature hash (sha1WithRSAEncryption) on smart-edge-camera.local",
+      "description": "Certificate 'etc/ssl/camera.crt' is signed with deprecated hash algorithm 'sha1WithRSAEncryption'.",
+      "component": "smart-edge-camera.local",
+      "evidence_paths": [
+        "etc/ssl/camera.crt"
+      ],
+      "declared_value": null,
+      "observed_value": "sha1WithRSAEncryption",
+      "remediation": "Re-issue device certificate with SHA-256 or SHA-384 signature.",
+      "standards": [
+        "NIST-SP-800-131A",
+        "CycloneDX-1.6-CBOM"
+      ]
+    },
+    {
+      "rule_id": "C3",
+      "domain": "CBOM",
+      "severity": "CRITICAL",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Weak RSA key size (1024-bit) in etc/ssl/camera.crt",
+      "description": "Certificate 'etc/ssl/camera.crt' uses 1024-bit RSA key, below the 2048-bit NIST minimum.",
+      "component": "smart-edge-camera.local",
+      "evidence_paths": [
+        "etc/ssl/camera.crt"
+      ],
+      "declared_value": null,
+      "observed_value": "RSA-1024",
+      "remediation": "Rotate to >= 2048-bit RSA or P-256/P-384 ECDSA and plan NIST IR 8547 PQC migration.",
+      "standards": [
+        "NIST-SP-800-131A",
+        "NIST-IR-8547"
+      ]
+    },
+    {
+      "rule_id": "C4",
+      "domain": "CBOM",
+      "severity": "MEDIUM",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Self-signed X.509 certificate: etc/ssl/camera.crt",
+      "description": "Certificate 'etc/ssl/camera.crt' has identical subject and issuer (CN=smart-edge-camera.local).",
+      "component": "smart-edge-camera.local",
+      "evidence_paths": [
+        "etc/ssl/camera.crt"
+      ],
+      "declared_value": null,
+      "observed_value": "self-signed",
+      "remediation": "Issue device certificates from a managed PKI CA rather than self-signing.",
+      "standards": [
+        "CycloneDX-1.6-CBOM",
+        "NIST-IR-8425"
+      ]
+    },
+    {
+      "rule_id": "C4",
+      "domain": "CBOM",
+      "severity": "CRITICAL",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Hardcoded private key embedded in firmware: etc/ssl/camera.key",
+      "description": "Unencrypted/embedded private key 'etc/ssl/camera.key' (PRIVATE-KEY) found directly inside device filesystem.",
+      "component": "camera.key",
+      "evidence_paths": [
+        "etc/ssl/camera.key"
+      ],
+      "declared_value": null,
+      "observed_value": "embedded-private-key",
+      "remediation": "Remove static private keys from firmware images; provision per-device keys via TPM/TEE/SE.",
+      "standards": [
+        "EU-CRA-Annex-I",
+        "NIST-IR-8425",
+        "OWASP-IoT-Top10"
+      ]
+    },
+    {
+      "rule_id": "C5",
+      "domain": "CBOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Contradicted CBOM protocol claim: TLSv1.3",
+      "description": "CBOM claims protocol 'TLSv1.3', but device configs specify ['tlsv1.1'].",
+      "component": "TLSv1.3",
+      "evidence_paths": [
+        "etc/mosquitto/mosquitto.conf"
+      ],
+      "declared_value": "TLSv1.3",
+      "observed_value": "tlsv1.1",
+      "remediation": "Align device TLS configuration and CBOM protocol declaration (TLSv1.3).",
+      "standards": [
+        "CycloneDX-1.6-CBOM",
+        "OMB-M-23-02"
+      ]
+    },
+    {
+      "rule_id": "A1",
+      "domain": "AI-BOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Shadow / undeclared on-device AI model: legacy_classifier.pkl",
+      "description": "Device ships AI model 'opt/models/legacy_classifier.pkl' (format=pytorch-pickle, sha256=48fc51f766e9...) absent from the declared AI-BOM.",
+      "component": "legacy_classifier.pkl",
+      "evidence_paths": [
+        "opt/models/legacy_classifier.pkl"
+      ],
+      "declared_value": null,
+      "observed_value": "pytorch-pickle (48fc51f766e9)",
+      "remediation": "Declare 'legacy_classifier.pkl' in CycloneDX ML-BOM / SPDX AI Profile with SHA-256, architecture, license, and dataset provenance.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "SPDX-3.0-AI",
+        "EU-AI-Act-Annex-IV"
+      ]
+    },
+    {
+      "rule_id": "A4",
+      "domain": "AI-BOM",
+      "severity": "CRITICAL",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Unsafe code-execution pickle opcodes in AI model legacy_classifier.pkl",
+      "description": "Model 'opt/models/legacy_classifier.pkl' uses Python pickle serialization containing dangerous opcodes: GLOBAL posix.system, REDUCE.",
+      "component": "legacy_classifier.pkl",
+      "evidence_paths": [
+        "opt/models/legacy_classifier.pkl"
+      ],
+      "declared_value": null,
+      "observed_value": "GLOBAL posix.system, REDUCE",
+      "remediation": "Convert model to safe tensor serialization format (Safetensors, ONNX, TFLite, or GGUF).",
+      "standards": [
+        "OWASP-ML-Top10",
+        "CycloneDX-1.6-MLBOM"
+      ]
+    },
+    {
+      "rule_id": "A3",
+      "domain": "AI-BOM",
+      "severity": "CRITICAL",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "AI model SHA-256 hash mismatch for person_detect.onnx",
+      "description": "Declared SHA-256 (0000000000000000...) does not match actual binary hash (dbc6a6bca03764dc...) of 'opt/models/person_detect.onnx'.",
+      "component": "person_detect.onnx",
+      "evidence_paths": [
+        "opt/models/person_detect.onnx"
+      ],
+      "declared_value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "observed_value": "dbc6a6bca03764dcefbbfe9298e2d78d1de093b9ed461bc3c40950bb67bc8e1d",
+      "remediation": "Investigate potential model tampering or drift; re-verify build provenance and update AI-BOM hash.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "EU-AI-Act-Annex-IV"
+      ]
+    },
+    {
+      "rule_id": "A1",
+      "domain": "AI-BOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Shadow / undeclared on-device AI model: wakeword_shadow.tflite",
+      "description": "Device ships AI model 'opt/models/wakeword_shadow.tflite' (format=tflite, sha256=5b1e06241657...) absent from the declared AI-BOM.",
+      "component": "wakeword_shadow.tflite",
+      "evidence_paths": [
+        "opt/models/wakeword_shadow.tflite"
+      ],
+      "declared_value": null,
+      "observed_value": "tflite (5b1e06241657)",
+      "remediation": "Declare 'wakeword_shadow.tflite' in CycloneDX ML-BOM / SPDX AI Profile with SHA-256, architecture, license, and dataset provenance.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "SPDX-3.0-AI",
+        "EU-AI-Act-Annex-IV"
+      ]
+    },
+    {
+      "rule_id": "A2",
+      "domain": "AI-BOM",
+      "severity": "MEDIUM",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Incomplete AI-BOM metadata for person_detect.onnx",
+      "description": "Declared AI model 'person_detect.onnx' is missing required transparency fields: architecture, license, datasets.",
+      "component": "person_detect.onnx",
+      "evidence_paths": [
+        "1_analysis_object/tribom-verify/samples/smart-edge-camera/vendor_bom.cdx.json"
+      ],
+      "declared_value": "missing: architecture, license, datasets",
+      "observed_value": null,
+      "remediation": "Populate CycloneDX modelCard (architectureFamily, datasets), hashes (SHA-256), and licenses.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "SPDX-3.0-AI",
+        "EU-AI-Act-Annex-IV"
+      ]
+    },
+    {
+      "rule_id": "X1",
+      "domain": "CROSS-BOM",
+      "severity": "CRITICAL",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "SBOM<->CBOM contradiction: TLSv1.3 impossible with openssl@1.0.2u",
+      "description": "CBOM claims TLSv1.3, but SBOM/device ships openssl 1.0.2u, which lacks TLS 1.3 support (requires >= 1.1.1).",
+      "component": "TLSv1.3 <-> openssl",
+      "evidence_paths": [
+        "usr/lib/opkg/status"
+      ],
+      "declared_value": "TLSv1.3 via openssl",
+      "observed_value": "openssl@1.0.2u (< 1.1.1)",
+      "remediation": "Upgrade openssl to >= 1.1.1 or correct the CBOM TLS version claim.",
+      "standards": [
+        "CycloneDX-1.6-CBOM",
+        "NIST-SP-800-52r2",
+        "SafeIoT-Cross-BOM"
+      ]
+    },
+    {
+      "rule_id": "X2",
+      "domain": "CROSS-BOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "SBOM<->AI-BOM gap: model 'legacy_classifier.pkl' (pytorch-pickle) lacks runtime in SBOM",
+      "description": "On-device pytorch-pickle model 'opt/models/legacy_classifier.pkl' requires one of ['pytorch', 'scikit-learn'], none of which is declared in the SBOM (device runtime present=False).",
+      "component": "legacy_classifier.pkl",
+      "evidence_paths": [
+        "opt/models/legacy_classifier.pkl"
+      ],
+      "declared_value": "no matching AI runtime in SBOM",
+      "observed_value": "model=pytorch-pickle, required=['pytorch', 'scikit-learn']",
+      "remediation": "Declare the inference runtime (pytorch/scikit-learn) in the SBOM and link it in dependencies.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "SPDX-3.0-AI",
+        "SafeIoT-Cross-BOM"
+      ]
+    },
+    {
+      "rule_id": "X2",
+      "domain": "CROSS-BOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "SBOM<->AI-BOM gap: model 'person_detect.onnx' (onnx) lacks runtime in SBOM",
+      "description": "On-device onnx model 'opt/models/person_detect.onnx' requires one of ['onnxruntime', 'openvino'], none of which is declared in the SBOM (device runtime present=False).",
+      "component": "person_detect.onnx",
+      "evidence_paths": [
+        "opt/models/person_detect.onnx"
+      ],
+      "declared_value": "no matching AI runtime in SBOM",
+      "observed_value": "model=onnx, required=['onnxruntime', 'openvino']",
+      "remediation": "Declare the inference runtime (onnxruntime/openvino) in the SBOM and link it in dependencies.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "SPDX-3.0-AI",
+        "SafeIoT-Cross-BOM"
+      ]
+    },
+    {
+      "rule_id": "X2",
+      "domain": "CROSS-BOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "SBOM<->AI-BOM gap: model 'wakeword_shadow.tflite' (tflite) lacks runtime in SBOM",
+      "description": "On-device tflite model 'opt/models/wakeword_shadow.tflite' requires one of ['tflite-runtime', 'tensorflow'], none of which is declared in the SBOM (device runtime present=False).",
+      "component": "wakeword_shadow.tflite",
+      "evidence_paths": [
+        "opt/models/wakeword_shadow.tflite"
+      ],
+      "declared_value": "no matching AI runtime in SBOM",
+      "observed_value": "model=tflite, required=['tflite-runtime', 'tensorflow']",
+      "remediation": "Declare the inference runtime (tflite-runtime/tensorflow) in the SBOM and link it in dependencies.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "SPDX-3.0-AI",
+        "SafeIoT-Cross-BOM"
+      ]
+    },
+    {
+      "rule_id": "X3",
+      "domain": "CROSS-BOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "CBOM<->AI-BOM trust gap: 'person_detect.onnx' claims signed deployment without signature artifact",
+      "description": "AI-BOM claims model 'person_detect.onnx' is cryptographically signed, but no detached signature (.sig/.asc/.p7s/.sha256) was found alongside 'opt/models/person_detect.onnx'.",
+      "component": "person_detect.onnx",
+      "evidence_paths": [
+        "opt/models/person_detect.onnx"
+      ],
+      "declared_value": "signed=true",
+      "observed_value": "no signature artifact",
+      "remediation": "Attach cryptographic signature and bind it to a valid non-expired CBOM signing certificate.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "CycloneDX-1.6-CBOM",
+        "SafeIoT-Cross-BOM"
+      ]
+    },
+    {
+      "rule_id": "X3",
+      "domain": "CROSS-BOM",
+      "severity": "HIGH",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "CBOM<->AI-BOM trust gap: 'person_detect.onnx' lacks CBOM signing key/certificate reference",
+      "description": "AI-BOM marks 'person_detect.onnx' as signed, but declares no dependency on a CBOM certificate/key component.",
+      "component": "person_detect.onnx",
+      "evidence_paths": [
+        "1_analysis_object/tribom-verify/samples/smart-edge-camera/vendor_bom.cdx.json"
+      ],
+      "declared_value": "signed=true, signing_key_refs=[]",
+      "observed_value": "unlinked-signing-key",
+      "remediation": "Link the AI model component to its signing certificate/key bom-ref in the CBOM.",
+      "standards": [
+        "CycloneDX-1.6-MLBOM",
+        "CycloneDX-1.6-CBOM",
+        "SafeIoT-Cross-BOM"
+      ]
+    },
+    {
+      "rule_id": "X4",
+      "domain": "CROSS-BOM",
+      "severity": "MEDIUM",
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "title": "Multi-regulation BOM compliance gaps detected (NTIA / NIST IR 8547 / EU CRA / EU AI Act)",
+      "description": "NTIA SBOM score=71%; NIST PQC ready ratio=0%; EU CRA gaps=2; EU AI Act gaps=1.",
+      "component": "compliance-posture",
+      "evidence_paths": [
+        "1_analysis_object/tribom-verify/samples/smart-edge-camera/vendor_bom.cdx.json"
+      ],
+      "declared_value": "NTIA=0.71",
+      "observed_value": "NTIA/CRA SBOM minimum elements incomplete (71%); Hardcoded private key violates EU CRA Annex I essential security requirements; Model 'person_detect.onnx' lacks Annex IV architecture/dataset/hash provenance",
+      "remediation": "Complete NTIA minimum SBOM fields (supplier, purl, timestamp, dependencies), document PQC transition plan, and populate AI-BOM modelCard.",
+      "standards": [
+        "NTIA-Minimum-Elements",
+        "NIST-IR-8547",
+        "EU-CRA-Annex-I",
+        "EU-AI-Act-Annex-IV"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+1_analysis_object/tribom-verify/downloads/
+3_security_analysis/tribom-verify/results/
+benchmarks/work/
+evidence/rules-1207/safeiot-supply-chain-pipeline/
+.DS_Store
+
+# Generated sample fixtures (built on demand by build_sample_fixture.py / run.sh)
+1_analysis_object/tribom-verify/samples/
+
+# LaTeX build artifacts (keep paper/tribom-verify.tex, references.bib, tribom-verify.pdf)
+paper/out/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

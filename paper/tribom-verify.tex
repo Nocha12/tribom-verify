@@ -1,0 +1,377 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=1.5pt, itemsep=0.5pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.3em, topsep=1.5pt, itemsep=0.5pt, parsep=0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\newcommand{\tool}{\textsc{TriBOM-Verify}}
+\newcommand{\bench}{\textsc{TriBOM-Bench}}
+\emergencystretch=1.8em
+\newcommand{\confirmed}{{\footnotesize\texttt{AUTOMATED\_\allowbreak CONFIRMED}}}
+\newcommand{\manual}{{\footnotesize\texttt{MANUAL\_\allowbreak REVIEW\_\allowbreak REQUIRED}}}
+\newcommand{\unverifiable}{{\footnotesize\texttt{UNVERIFIABLE}}}
+
+\definecolor{layerSBOM}{RGB}{232,243,252}
+\definecolor{layerCBOM}{RGB}{254,243,226}
+\definecolor{layerAIBOM}{RGB}{236,248,238}
+\definecolor{layerCross}{RGB}{247,235,248}
+\definecolor{borderDark}{RGB}{55,71,79}
+
+\begin{document}
+
+\title{\tool{}: Unified Cross-Layer Verification of IoT SBOM, CBOM, and AI-BOM Claims Against Device Evidence}
+
+\author{Junseok Yang}
+\affiliation{%
+  \institution{Independent Security Researcher}
+  \city{Seoul}
+  \country{Republic of Korea}
+}
+\email{jsyang789@gmail.com}
+
+\begin{abstract}
+Consumer and edge-AI Internet of Things (IoT) devices increasingly combine embedded Linux software stacks, cryptographic protocol configurations, and on-device machine learning models. While binding regulations (EU Cyber Resilience Act, EU AI Act) and federal/standards guidance (NTIA SBOM Minimum Elements, NIST IR~8547 post-quantum transition guidance) increasingly demand transparent Bills of Materials (BOMs), existing tooling remains siloed: SBOM generators such as Syft and Trivy neither audit vendor-declared claims nor inspect cryptographic or AI artifacts, while domain-specific analyzers miss contradictions that span layers.
+
+We present \tool{}, an open-source, zero-dependency Python verification framework designed for drop-in integration into the SafeIoT four-stage CI/CD supply-chain pipeline. \tool{} safely unpacks firmware root filesystems and binary SquashFS images, extracts normalized software, cryptographic, and AI evidence across architectures, and evaluates 18 deterministic rules spanning SBOM (\texttt{S1--S5}), CBOM (\texttt{C1--C5}), AI-BOM (\texttt{A1--A4}), and Cross-BOM consistency (\texttt{X1--X4}). Every finding is assigned an explicit tri-state epistemic classification (\confirmed{}, \manual{}, or \unverifiable{}), distinguishing deterministic binary proofs from distro security backports, build-flag-conditional CVEs, and encrypted firmware blobs. On our controlled 24-case suite \bench{}, \tool{} achieves 24/24 exact matches ($P{=}1.00$, $R{=}1.00$, $F_1{=}1.00$ in 37.6\,ms), with Cross-BOM rules adding $+18.5$\,pp $F_1$ over isolated layers, while outperforming Syft ($F_1{=}0.714$) and Trivy ($F_1{=}0.125$) on supported SBOM rules. Evaluated on 12 real public IoT firmware images spanning x86\_64, ARM64, and MIPS (387.5\,MB, including three 109\,MB SquashFS images) and 6 public Edge-AI models across TFLite, ONNX, Safetensors, and GGUF, \tool{} extracts evidence at 50.3\,MB/s and uncovers 1,992 discrepancies against Syft-generated vendor BOMs while automatically routing 17 distro-backported CVE alerts to manual review.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Consumer and industrial IoT products---routers, smart cameras, Matter hubs, and edge-AI gateways---bundle embedded Linux stacks (\texttt{opkg}/\texttt{apk}/\texttt{dpkg}), C crypto libraries (\texttt{OpenSSL}, \texttt{mbedTLS}, \texttt{wolfSSL}), X.509/TLS/SSH/Wi-Fi configs, and quantized ML binaries (TFLite, ONNX, Safetensors, GGUF) in one image. Transparency across this tri-layer stack is driven by binding regulations---the EU Cyber Resilience Act (CRA)~\cite{eucra2024} and EU AI Act (Article~11/Annex~IV for high-risk AI)~\cite{euaiact2024}---and U.S.\ guidance, including NTIA SBOM Minimum Elements~\cite{ntia2021sbom}, NIST IR~8425~\cite{nist2022ir8425}, SP~800-218~\cite{nist2022ssdf}, NIST IR~8547 PQC transition guidance~\cite{nist2026ir8547}, and OMB M-23-02~\cite{omb2022m2302}, alongside CycloneDX~1.6~\cite{cyclonedx16} and SPDX~3.0~\cite{spdx30}.
+
+However, \emph{declaring} a BOM does not guarantee that the shipped device matches the declaration. Recent empirical studies show that vendor- and generator-produced SBOMs suffer from severe omissions, version drift, and package-manager blind spots~\cite{xiao2025jbomaudit,yu2024sbom}. In the IoT domain, three fundamental gaps persist:
+\begin{enumerate}
+  \item \textbf{Generation vs.\ Verification Gap:} Widely used scanners such as Syft~\cite{anchore_syft} and Trivy~\cite{aquasec_trivy} \emph{generate} software inventories rather than \emph{verifying} declared vendor BOMs against binary device evidence, and frequently omit embedded package formats such as OpenWrt \texttt{opkg}.
+  \item \textbf{Cross-Layer Blindness:} Siloed tools---JBomAudit~\cite{xiao2025jbomaudit} (Java SBOM), CBOMkit~\cite{ibm_cbomkit} (CBOM), and ModelScan~\cite{protectai_modelscan} (ML pickles)---miss \emph{cross-BOM contradictions} valid within each layer alone: e.g., a CBOM claiming \texttt{TLSv1.3} while the firmware ships \texttt{OpenSSL 1.0.2u}, or an AI-BOM claiming a signed ONNX opset-21 model without a compatible \texttt{onnxruntime} or CBOM signing cert.
+  \item \textbf{Epistemic Conflation:} Static firmware analyzers routinely conflate deterministic proofs with heuristic guesses, flooding auditors with false positives when downstream distributions (Debian, Ubuntu, Alpine, OpenWrt) backport security patches onto older upstream version numbers, when CVEs depend on non-default compile flags, or when firmware partitions are encrypted.
+\end{enumerate}
+
+\noindent\textbf{Contributions.} We introduce \tool{}, an open-source (MIT) verification framework built directly to the four-stage SafeIoT CI/CD supply-chain pipeline specification~\cite{safeiot_pipeline}:
+\begin{itemize}
+  \item \textbf{Unified Tri-Layer Verification:} A zero-dependency Python~3.10+ engine unpacking \texttt{tar}/\texttt{zip}/SquashFS under strict ZipSlip/\allowbreak TarSlip/\allowbreak symlink and size bounds, extracting software, crypto, and AI evidence across architectures and checking CycloneDX~1.6 / SPDX~2.3--3.0 claims with 18 rules (\texttt{S1--S5}, \texttt{C1--C5}, \texttt{A1--A4}, \texttt{X1--X4}).
+  \item \textbf{Cross-BOM Consistency Verification:} Formal cross-layer checks linking SBOM$\leftrightarrow$CBOM (\texttt{X1}), SBOM$\leftrightarrow$AI-BOM (\texttt{X2}), CBOM$\leftrightarrow$AI-BOM (\texttt{X3}), and multi-regulation compliance synthesis (\texttt{X4}).
+  \item \textbf{Explicit Tri-State Epistemic Honesty:} Every finding carries \confirmed{}, \manual{}, or \unverifiable{}, automatically downgrading distro-backported package revisions (\texttt{dpkg}/\texttt{apk}/\texttt{opkg}), build-flag/architecture-conditional CVEs, truncated PyTorch pickle scans, and high-entropy encrypted firmware ($H > 7.85$\,bits/byte) rather than overclaiming certainty.
+  \item \textbf{Benchmark \& Multi-Architecture Empirical Evaluation:} We release \bench{} (24 controlled ground-truth cases across all 18 rules plus encrypted/cloud boundaries) and evaluate \tool{} against Syft and Trivy, as well as on 12 real public IoT/embedded firmware images (x86\_64, ARM64, MIPS; \texttt{opkg}, \texttt{apk}, \texttt{dpkg}; \texttt{tar.gz} and SquashFS) and 6 public Edge-AI models (TFLite, ONNX, Safetensors, GGUF).
+\end{itemize}
+
+\section{Problem Definition and Threat Model}
+\label{sec:problem}
+
+We consider an auditor, manufacturer CI gate, regulator, or enterprise buyer who receives (i)~an IoT device artifact $A$ (unpacked root filesystem, compressed archive, or binary SquashFS firmware image) and (ii)~a bundle of vendor-declared BOMs $D = (D_S, D_C, D_A)$ serialized in CycloneDX~1.6 or SPDX~2.3/3.0. The vendor may be negligent, rely on stale or misconfigured CI generators, omit third-party or shadow components, or intentionally misrepresent security posture to pass procurement checks.
+
+\noindent\textbf{Discrepancy Taxonomy.} Rather than assuming the BOM is trustworthy, \tool{} extracts ground-truth device evidence $E = (E_S, E_C, E_A)$ directly from $A$ and verifies $D$ against $E$ across four threat surfaces:
+\begin{enumerate}
+  \item \emph{Software Supply-Chain Integrity (\texttt{S1--S5}):} Missing components ($E_S \setminus D_S$), phantom/over-declared components ($D_S \setminus E_S$), version drift, missing or conflicting SPDX license declarations, and known vulnerable embedded libraries.
+  \item \emph{Cryptographic Transparency \& PQC Readiness (\texttt{C1--C5}):} Undeclared certificates, keys, configs, or ELF crypto primitives; deprecated hashes/ciphers/protocols (MD5, SHA-1, RC4, DES, 3DES, SSLv2/3, TLS~1.0/1.1, WEP/TKIP); weak keys ($\text{RSA}{<}2048$, $\text{ECDSA}{<}256$) and quantum-vulnerable asymmetric assets under NIST IR~8547; lifecycle/trust defects (hardcoded private keys, expired or non-CA self-signed certs); and false CBOM protocol claims.
+  \item \emph{Edge-AI Model Provenance \& Deserialization Safety (\texttt{A1--A4}):} Undeclared ``shadow'' on-device models, incomplete AI-BOM metadata (architecture, format, hash, license, dataset provenance), SHA-256 or ONNX opset tampering, and unsafe code-execution pickle opcodes (\texttt{os.system}, \texttt{subprocess}, \texttt{eval}, \texttt{REDUCE}) inside PyTorch/pickle checkpoints.
+  \item \emph{Cross-BOM Contradictions (\texttt{X1--X4}):} Structural impossibilities spanning two or more BOM layers: (a)~CBOM claiming TLS~1.3 or PQC when the device's crypto library version cannot support it, or shipping crypto libraries with an empty CBOM (\texttt{X1}); (b)~on-device AI models whose required inference runtime or ONNX opset version is absent or too old in the SBOM/device (\texttt{X2}); (c)~AI-BOM claiming signed model deployment without a detached signature artifact, without a CBOM key/certificate reference, or bound to a matched expired/weak certificate (\texttt{X3}); and (d)~readiness indicators across NTIA, NIST IR~8547, EU CRA Annex~I, and EU AI Act Annex~IV (\texttt{X4}).
+\end{enumerate}
+
+\noindent\textbf{Epistemic Boundary Principle.} A core weakness of static IoT scanners is reporting unverifiable heuristics with the same confidence as deterministic facts. Following JBomAudit's distinction of \emph{undetermined} cases~\cite{xiao2025jbomaudit}, \tool{} partitions every finding into:
+\begin{itemize}
+  \item \confirmed{}: Direct deterministic contradiction backed by parsed package DBs, ELF banners/symbols, X.509 ASN.1 fields, configuration directives, or cryptographic hashes.
+  \item \manual{}: Evidence suggests risk, but static binary inspection alone cannot prove exploitability---specifically distro-backported package revisions (\texttt{dpkg} \texttt{deb*u*}/\allowbreak\texttt{ubuntu*}, \texttt{apk} \texttt{-r[1-9]*}, \texttt{opkg} \texttt{-r[1-9]*}/\allowbreak\texttt{-[2-9]*}), build-flag- or architecture-conditional CVEs, ELF \texttt{DT\_NEEDED} unversioned hints, or truncated oversized PyTorch pickle streams.
+  \item \unverifiable{}: Ground-truth evidence is inaccessible from static artifacts, including encrypted/obfuscated firmware ($H > 7.85$\,bits/byte, rule~\texttt{U1}), archive-limit aborts, and remote cloud-API AI models (\texttt{deployment\_\allowbreak mode=\allowbreak cloud-api}).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw=borderDark, rounded corners=3pt, thick, align=center, inner sep=4pt, minimum height=1.05cm},
+  sub/.style={draw=borderDark!70, rounded corners=2pt, align=center, inner sep=3pt, font=\sffamily\scriptsize},
+  stage/.style={draw=borderDark!45, dashed, rounded corners=4pt, inner sep=5pt},
+  arr/.style={-{Latex[length=2.2mm,width=1.6mm]}, thick, draw=borderDark}
+]
+% Stage 1
+\node[box, fill=gray!10, text width=2.4cm] (s1) {\textbf{IoT Artifact $A$}\\OpenWrt/Alpine/\\Ubuntu tar/zip/\\SquashFS + Models};
+\node[box, fill=gray!10, text width=2.4cm, below=0.35cm of s1] (s1b) {\textbf{Vendor BOM $D$}\\CycloneDX 1.6\\(SBOM/CBOM/ML)\\or SPDX 2.3/3.0};
+
+% Stage 2
+\node[box, fill=white, text width=2.3cm, right=0.65cm of s1] (unp) {\textbf{Bounded Unpacker}\\ZipSlip/TarSlip/\\Symlink block;\\SquashFS preflight;\\Entropy gate (\texttt{U1})};
+
+\node[sub, fill=layerSBOM, text width=2.6cm, right=0.55cm of unp, yshift=0.82cm] (exS) {\textbf{SBOM Extractor}\\opkg/apk/dpkg/pip/npm\\ELF banners \& LICENSE};
+\node[sub, fill=layerCBOM, text width=2.6cm, right=0.55cm of unp] (exC) {\textbf{CBOM Extractor}\\X.509, PrivKeys, TLS/\\SSH/UCI, ELF Symbols};
+\node[sub, fill=layerAIBOM, text width=2.6cm, right=0.55cm of unp, yshift=-0.82cm] (exA) {\textbf{AI-BOM Extractor}\\TFLite, ONNX, GGUF,\\Safetensors, Pickle Ops};
+
+\node[sub, fill=gray!8, text width=2.6cm, below=0.32cm of exA] (bomp) {\textbf{BOM Normalizer}\\Canonical names, SPDX\\aliases, bom-ref graph};
+
+% Stage 3
+\node[box, fill=layerCross, text width=3.1cm, right=0.65cm of exC, yshift=-0.15cm, minimum height=2.65cm] (ver) {\textbf{18-Rule Verifier}\\
+\vspace{2pt}
+\texttt{S1--S5} Software \& CVE\\
+\texttt{C1--C5} Crypto \& PQC\\
+\texttt{A1--A4} Model \& Pickle\\
+\textbf{\texttt{X1--X4} Cross-BOM}\\
+\vspace{2pt}
+\textit{Tri-State Epistemic}\\
+\textit{Classifier}};
+
+% Stage 4
+\node[box, fill=gray!10, text width=2.5cm, right=0.65cm of ver, minimum height=2.2cm] (out) {\textbf{Audit Outputs}\\
+\texttt{report.json}\\
+\texttt{report.md}\\
+\texttt{report.sarif} (2.1.0)\\
+\vspace{2pt}
+\textit{CI Exit Gate}\\
+(\texttt{-{}-fail-on-high})};
+
+% Arrows
+\draw[arr] (s1) -- (unp);
+\draw[arr] (unp.east) -- ++(0.2,0) |- (exS.west);
+\draw[arr] (unp.east) -- (exC.west);
+\draw[arr] (unp.east) -- ++(0.2,0) |- (exA.west);
+\draw[arr] (s1b.east) -| ([xshift=-0.28cm]bomp.west) -- (bomp.west);
+
+\draw[arr] (exS.east) -- ++(0.25,0) |- ([yshift=0.75cm]ver.west);
+\draw[arr] (exC.east) -- ([yshift=0.15cm]ver.west);
+\draw[arr] (exA.east) -- ++(0.25,0) |- ([yshift=-0.45cm]ver.west);
+\draw[arr] (bomp.east) -- ++(0.25,0) |- ([yshift=-0.95cm]ver.west);
+\draw[arr] (ver) -- (out);
+
+% Stage boxes
+\begin{scope}[on background layer]
+  \node[stage, fit=(s1)(s1b), label={[font=\sffamily\scriptsize\bfseries]above:1\_analysis\_object/}] {};
+  \node[stage, fit=(unp)(exS)(exC)(exA)(bomp), label={[font=\sffamily\scriptsize\bfseries]above:2\_preprocess/}] {};
+  \node[stage, fit=(ver), label={[font=\sffamily\scriptsize\bfseries]above:3\_security\_analysis/}] {};
+  \node[stage, fit=(out), label={[font=\sffamily\scriptsize\bfseries]above:4\_analysis\_output/}] {};
+\end{scope}
+\end{tikzpicture}%
+}
+\vspace{-6pt}
+\caption{End-to-end architecture of \tool{} aligned directly to the four-stage SafeIoT supply-chain CI/CD pipeline (\texttt{1\_\allowbreak analysis\_\allowbreak object/} through \texttt{4\_\allowbreak analysis\_\allowbreak output/}, orchestrated by \texttt{pipeline\_\allowbreak harness/\allowbreak tribom-verify/\allowbreak run.sh}).}
+\Description{Four-stage architecture diagram showing IoT firmware and vendor BOM inputs entering a bounded unpacker and three parallel extractors (SBOM, CBOM, AI-BOM) plus BOM normalizer, feeding an 18-rule verifier with a tri-state epistemic classifier, and producing JSON, Markdown, and SARIF 2.1.0 audit outputs.}
+\label{fig:arch}
+\vspace{-4pt}
+\end{figure*}
+
+\section{\tool{} Design and Rules}
+\label{sec:design}
+
+Figure~\ref{fig:arch} illustrates \tool{}'s end-to-end architecture, organized directly into the SafeIoT pipeline's four stages with zero third-party Python package dependencies (Python~3.10+ standard library plus standard host utilities \texttt{openssl} and \texttt{unsquashfs} when available).
+
+\subsection{Hardened Unpacking and Tri-Layer Extractors}
+\noindent\textbf{Bounded Unpacker.} Analyzing untrusted IoT firmware introduces archive-extraction risks (ZipSlip, TarSlip, symlink escapes, decompression bombs). \tool{} inspects inputs incrementally: (i)~tar/zip extractors reject absolute paths, \texttt{..} traversal, absolute/escaping symlinks, and hardlinks while enforcing strict entry-count and cumulative-byte ceilings; (ii)~for raw binary SquashFS images (magic \texttt{hsqs}/\texttt{sqsh}), \tool{} runs a streaming \texttt{unsquashfs -ll} preflight read in bounded 64\,KiB chunks with stdout, entry, and wall-clock caps before invoking non-root extraction (\texttt{-ignore-errors}); and (iii)~unrecognized binary blobs with Shannon entropy $H > 7.85$\,bits/byte are immediately classified as \unverifiable{} (\texttt{U1}) rather than silently producing zero findings.
+
+\noindent\textbf{SBOM Extractor.} Extracts installed software from embedded package databases (\texttt{usr/lib/\allowbreak opkg/status}, \texttt{lib/apk/\allowbreak db/installed}, \texttt{var/lib/\allowbreak dpkg/status}), Python \texttt{.dist-info/\allowbreak METADATA}, and Node \texttt{package.json}, supplemented by ELF shared-library SONAME/filename hints, embedded version banners (e.g., \texttt{OpenSSL}, \texttt{BusyBox}, \texttt{Dropbear}, \texttt{mbedTLS}, \texttt{wolfSSL}, \texttt{mosquitto}, \texttt{dnsmasq}), and \texttt{LICENSE}/\texttt{COPYING} text detection. Package names are canonicalized across ecosystems (e.g., \texttt{libopenssl3} $\rightarrow$ \texttt{openssl}, OpenWrt ABI-hashed \texttt{libwolfssl4.8.1.\allowbreak 39c36f2f} $\rightarrow$ \texttt{wolfssl}, \texttt{libmbedtls21} $\rightarrow$ \texttt{mbedtls}, \texttt{libexpat1} $\rightarrow$ \texttt{expat}), while CycloneDX \texttt{type=="file"} entries are excluded from package sets to avoid false phantom alerts.
+
+\noindent\textbf{CBOM Extractor.} Discovers four cryptographic evidence classes: (i)~X.509 certificates (\texttt{.crt/.pem/.der}) parsed via \texttt{openssl x509} for algorithm, key bit-length, signature hash, expiry, self-signed status, and CA trust-root exclusion (preventing false alarms on system CA bundles); (ii)~hardcoded private key PEM headers; (iii)~protocol and cipher directives across \texttt{sshd\_config}, \texttt{nginx.conf}, \texttt{mosquitto.\allowbreak conf}, \texttt{stunnel.conf}, \texttt{hostapd.conf}, and OpenWrt UCI configs (\texttt{/etc/config/\allowbreak uhttpd} weak RSA bit-lengths, \texttt{/etc/config/\allowbreak wireless} WEP/TKIP); and (iv)~ELF binary symbol references across OpenSSL (\texttt{MD5\_Init}, \texttt{RC4\_set\_key}, \texttt{EVP\_\allowbreak aes\_\allowbreak 256\_\allowbreak gcm}), mbedTLS (\texttt{mbedtls\_\allowbreak md5\_\allowbreak starts}, \texttt{mbedtls\_\allowbreak arc4\_\allowbreak setup}, \texttt{mbedtls\_\allowbreak gcm\_\allowbreak init}), wolfSSL (\texttt{wc\_InitMd5}, \texttt{wc\_Arc4SetKey}, \texttt{wc\_\allowbreak AesGcmSetKey}), and \texttt{liboqs} (\texttt{OQS\_KEM\_}).
+
+\noindent\textbf{AI-BOM Extractor.} Parses binary model headers without importing heavyweight ML frameworks: TFLite FlatBuffers magic (\texttt{TFL3}), a zero-dependency protobuf varint parser for ONNX (\texttt{ir\_version}, \texttt{producer\_name}, \texttt{opset\_import}), GGUF~v3 key-value metadata (\texttt{general.\allowbreak architecture}, \texttt{general.\allowbreak license}), Safetensors JSON headers, NCNN magic (\texttt{7767517}), detached signature siblings (\texttt{.sig/\allowbreak .asc/\allowbreak .p7s/\allowbreak .sha256}), and a byte-bounded \texttt{pickletools} opcode scanner for raw pickle and PyTorch ZIP \texttt{.pkl} members. Oversized pickle members exceeding the header scan cap are downgraded to \manual{} if no malicious opcode was observed in the scanned prefix.
+
+\subsection{18-Rule Verification Engine and Cross-BOM Logic}
+
+Table~\ref{tab:rules} summarizes all 18 deterministic rules plus epistemic boundary \texttt{U1}. Three design choices directly address IoT supply-chain realities:
+\begin{itemize}
+  \item \textbf{Backport- and Precondition-Aware CVE Matching (\texttt{S5}):} Our curated offline NVD snapshot (24 verified embedded IoT CVEs as of 2026-12-07) rejects Git date-snapshot strings (e.g., \texttt{2022-08-10-\allowbreak 901b0f04}) from numeric version comparisons and explicitly models two epistemic downgrades to \manual{}: (1)~downstream distro security revision suffixes (\texttt{dpkg} \texttt{deb*u*}/\allowbreak\texttt{ubuntu*}, \texttt{apk} \texttt{-r[1-9]*}, \texttt{opkg} \texttt{-r[1-9]*}/\allowbreak\texttt{-[2-9]*}) and (2)~CVEs with build-flag or architecture preconditions (e.g., \texttt{CVE-2022-42905} requiring \texttt{WOLFSSL\_\allowbreak CALLBACKS}, \texttt{CVE-2024-45491} requiring 32-bit \texttt{libexpat}).
+  \item \textbf{Cross-BOM Capability Constraints (\texttt{X1--X3}):} Rule~\texttt{X1} checks version capability bounds (e.g., TLS~1.3 requires $\text{OpenSSL} \ge 1.1.1$, $\text{mbedTLS} \ge 3.0.0$, or $\text{wolfSSL} \ge 3.15.0$; native PQC requires $\text{OpenSSL} \ge 3.5.0$, $\text{wolfSSL} \ge 5.6.0$, or \texttt{liboqs}) and flags crypto libraries shipping with an empty CBOM. Rule~\texttt{X2} verifies that every on-device model format has a matching inference runtime in the SBOM/device and satisfies minimum ONNX Runtime opset requirements (e.g., opset~21 $\rightarrow \text{ORT} \ge 1.18.0$). Rule~\texttt{X3} checks that \texttt{signed=true} models have a detached signature file on disk and a CBOM certificate reference, and flags any matched on-device certificate that is expired or uses weak/deprecated algorithms (dangling-reference checks and cryptographic signature verification remain future work).
+  \item \textbf{Compliance Readiness Synthesis (\texttt{X4}):} Aggregates NTIA's 7 minimum SBOM fields, computes NIST IR~8547 PQC readiness over asymmetric assets, and flags EU CRA Annex~I gaps plus EU AI Act Annex~IV documentation indicators (applied conservatively when on-device models lack any AI-BOM or when declared non-cloud AI-BOM entries omit architecture/dataset/hash provenance---shadow models under non-empty AI-BOMs are caught by \texttt{A1}---noting that Article~11 legally mandates Annex~IV specifically for high-risk AI systems).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\tool{} 18-rule taxonomy across SBOM, CBOM, AI-BOM, and Cross-BOM layers, plus epistemic boundary \texttt{U1}.}
+\label{tab:rules}
+\vspace{-4pt}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l l X l@{}}
+\toprule
+\textbf{ID} & \textbf{Layer} & \textbf{Verification Check} & \textbf{Standards / Epistemic} \\
+\midrule
+\texttt{S1} & SBOM & Missing component ($E_S \setminus D_S$) & NTIA, CRA / Conf./Man. \\
+\texttt{S2} & SBOM & Phantom component ($D_S \setminus E_S$) & NTIA, JBomAudit / Conf. \\
+\texttt{S3} & SBOM & Software version mismatch & NTIA, CRA / Conf./Man. \\
+\texttt{S4} & SBOM & Missing or conflicting SPDX license & SPDX 3.0, LF / Conf. \\
+\texttt{S5} & SBOM & Known vulnerable IoT component & SSDF, CRA / Backport$\rightarrow$Man. \\
+\midrule
+\texttt{C1} & CBOM & Undeclared crypto asset ($E_C \setminus D_C$) & CDX 1.6, M-23-02 / Conf. \\
+\texttt{C2} & CBOM & Deprecated hash/cipher/TLS/UCI & SP 800-52r2, 131A / Conf. \\
+\texttt{C3} & CBOM & Weak key or non-PQC asymmetric & NIST IR 8547 / Conf. \\
+\texttt{C4} & CBOM & Hardcoded key; expired/self-signed cert & IR 8425, CRA / Conf. \\
+\texttt{C5} & CBOM & Contradicted CBOM protocol claim & CDX 1.6 CBOM / Conf. \\
+\midrule
+\texttt{A1} & AI-BOM & Shadow on-device AI model ($E_A \setminus D_A$) & EU AI Act IV / Conf. \\
+\texttt{A2} & AI-BOM & Incomplete AI-BOM modelCard fields & CDX 1.6 MLBOM / Conf. \\
+\texttt{A3} & AI-BOM & Model SHA-256 / opset mismatch & AI Act / Cloud$\rightarrow$Unver. \\
+\texttt{A4} & AI-BOM & Unsafe pickle execution opcodes & ModelScan / Trunc.$\rightarrow$Man. \\
+\midrule
+\texttt{X1} & Cross & SBOM$\leftrightarrow$CBOM TLS/PQC/coverage & NIST IR 8547 / Conf. \\
+\texttt{X2} & Cross & SBOM$\leftrightarrow$AI-BOM runtime/opset fit & CDX 1.6, AI Act / Conf. \\
+\texttt{X3} & Cross & CBOM$\leftrightarrow$AI-BOM model trust chain & CDX 1.6, IR 8547 / Conf. \\
+\texttt{X4} & Cross & NTIA + PQC + CRA + AI Act posture & Multi-Reg. / Conf. \\
+\midrule
+\texttt{U1} & Bound. & High-entropy ($H{>}7.85$) encrypted blob & SafeIoT / \texttt{UNVERIFIABLE} \\
+\bottomrule
+\end{tabularx}
+\vspace{-6pt}
+\end{table}
+
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+We evaluate \tool{} on a 32-core Linux server (125\,GiB RAM, CPU-only, zero paid APIs) to answer three research questions:
+\textbf{RQ1:} How accurate is \tool{} on controlled ground-truth discrepancies compared to domain ablations and real industry baselines (Syft, Trivy)?
+\textbf{RQ2:} Does \tool{} scale across diverse real-world IoT architectures, package managers, SquashFS images, and multi-format Edge-AI models?
+\textbf{RQ3:} How do Cross-BOM rules and tri-state epistemic boundaries behave in qualitative real-world case studies?
+
+\subsection{RQ1: \bench{}, Ablations, and Baselines}
+
+We constructed \bench{}, a reproducible 24-case ground-truth IoT corpus built from realistic embedded filesystems (\texttt{opkg}, \texttt{apk}, \texttt{dpkg}, \texttt{pip}), real OpenSSL-generated X.509 certificates and configs, real binary ONNX/GGUF/TFLite/pickle artifacts, and CycloneDX~1.6/SPDX~2.3 BOMs. The 24 cases cover 4 clean negative controls, all 18 rules (\texttt{S1--S5}, \texttt{C1--C5}, \texttt{A1--A4}, \texttt{X1--X4}), plus encrypted firmware (\texttt{U1}) and cloud-API AI (\unverifiable{}) boundary cases (32 positive rule instances, 424 negative instances).
+
+For fair baseline comparison, we executed real \texttt{syft} and \texttt{trivy} binaries on \bench{} and mapped their extracted package lists against each case's declared BOM. Because CBOM, AI-BOM, and Cross-BOM lie outside Syft and Trivy's design scope, Table~\ref{tab:bench} separates their primary head-to-head \emph{SBOM-only} accuracy (\texttt{S1--S5}) from their \emph{unified 18-rule coverage} (which quantifies the cross-layer blind spot of deploying an SBOM-only scanner alone, not defectiveness on unsupported domains).
+
+\begin{table}[t]
+\centering
+\caption{Evaluation on \bench{} (24 controlled cases, 32 ground-truth discrepancies). Syft/Trivy primary accuracy is evaluated strictly on supported SBOM rules (\texttt{S1--S5}); unified rows measure cross-layer coverage gaps on unsupported layers.}
+\label{tab:bench}
+\vspace{-4pt}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+\textbf{System / Configuration} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{Prec.} & \textbf{Rec.} & \textbf{$F_1$} & \textbf{Time (ms)} \\
+\midrule
+\textbf{\tool{} (Full 18-rule)} & \textbf{32} & \textbf{0} & \textbf{0} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{37.6} \\
+\quad Abl.: S+C+A (No Cross-BOM) & 22 & 0 & 10 & 1.000 & 0.688 & 0.815 & 32.8 \\
+\quad Abl.: SBOM-only (unified) & 10 & 0 & 22 & 1.000 & 0.313 & 0.476 & 26.3 \\
+\quad Abl.: CBOM-only (unified) & 7 & 0 & 25 & 1.000 & 0.219 & 0.359 & 38.2 \\
+\quad Abl.: AI-BOM-only (unified) & 5 & 0 & 27 & 1.000 & 0.156 & 0.270 & 37.6 \\
+\midrule
+Syft (SBOM-only \texttt{S1--S5}) & 5 & 0 & 4 & 1.000 & 0.556 & 0.714 & 21,921 \\
+Syft (unified 18-rule) & 5 & 0 & 27 & 1.000 & 0.156 & 0.270 & 21,921 \\
+Trivy (SBOM-only \texttt{S1--S5}) & 2 & 21 & 7 & 0.087 & 0.222 & 0.125 & 971.8 \\
+Trivy (unified 18-rule) & 2 & 21 & 30 & 0.087 & 0.063 & 0.073 & 971.8 \\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
+\noindent\textbf{Key Findings.} (1)~On this controlled ground-truth suite, \tool{} achieves \textbf{24/24 exact case matches} ($P{=}1.000$, $R{=}1.000$, $F_1{=}1.000$, $\text{FPR}{=}0.0$, $\text{FNR}{=}0.0$, epistemic accuracy $1.000$) in 37.6\,ms (1.57\,ms/case), verifying deterministic rule correctness (Section~\ref{sec:discussion} notes threats to validity relative to unlabeled field firmware). (2)~In isolated in-domain ablations, every single layer attains $F_1{=}1.000$; however, across the unified 18-rule threat model, disabling Cross-BOM rules (\texttt{X1--X4}) drops recall from $1.000$ to $0.688$ ($-18.5$\,pp $F_1$), proving that single-layer scanners structurally miss cross-layer contradictions. (3)~Even restricted solely to SBOM rules (\texttt{S1--S5}), Syft attains $R{=}0.556$ ($F_1{=}0.714$) at $583\times$ slower runtime (21.9\,s) because it omits ELF version banners and vulnerability verification, while Trivy attains $P{=}0.087$, $F_1{=}0.125$ with 21 false-positive \texttt{S2} alerts because Trivy fails to parse OpenWrt \texttt{opkg/status}, falsely reporting every declared OpenWrt package as phantom.
+
+\subsection{RQ2: Multi-Architecture Real-World IoT Corpus}
+
+To test scalability and real-world utility beyond controlled fixtures, we collected \textbf{12 official public IoT/embedded firmware images} (387.5\,MB, 10,886 files) spanning three CPU architectures (\texttt{x86\_64}, \texttt{aarch64}, \texttt{mips\_24kc}), three package managers (\texttt{opkg}, \texttt{apk}, \texttt{dpkg}), and both \texttt{tar.gz} rootfs archives and three 109\,MB binary SquashFS router images, alongside \textbf{6 public Edge-AI models} (24.8\,MB across TFLite Micro, ONNX Model Zoo, Safetensors, and TinyLlama GGUF).
+
+For each firmware image, we generated a vendor-representative CycloneDX SBOM using Syft and audited that BOM with \tool{}. On three representative edge-gateway images (\texttt{openwrt-\allowbreak 23.05.5-\allowbreak x86-64}, \texttt{openwrt-\allowbreak 23.05.5-\allowbreak arm64}, and \texttt{alpine-\allowbreak 3.20.3-\allowbreak arm64}), we placed the 6 real public AI models under \texttt{/opt/\allowbreak edge-ai/\allowbreak models} to simulate an unrecorded edge-AI deployment.
+
+\begin{table*}[t]
+\centering
+\caption{Real-world evaluation across 12 public IoT/embedded firmware images (387.5\,MB, 10,886 files, 3 architectures, 3 package managers, 3 binary SquashFS images) auditing Syft-generated CycloneDX BOMs. $^{\dagger}$Test fixtures augmented by injecting 6 real public Edge-AI models (not natively shipped by upstream firmware).}
+\label{tab:realworld}
+\vspace{-4pt}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l l l r r r r l r r r r r r@{}}
+\toprule
+\textbf{Firmware Artifact} & \textbf{Arch.} & \textbf{Pkg} & \textbf{Size} & \textbf{Files} & \textbf{SW} & \textbf{Crypto} & \textbf{Crypto Libs} & \textbf{Ext.} & \textbf{Total} & \textbf{Man.} & \textbf{\texttt{S5}} & \textbf{\texttt{C1/C2}} & \textbf{\texttt{X1/X2}} \\
+ &  &  & \textbf{(MB)} &  & \textbf{Obs.} & \textbf{Obs.} & \textbf{Detected} & \textbf{(ms)} & \textbf{Find.} & \textbf{Rev.} &  &  &  \\
+\midrule
+OpenWrt 23.05.5 tar$^{\dagger}$ & x86\_64 & opkg & 4.32 & 936 & 127 & 12 & mbedTLS, OpenSSL & 497.0 & 221 & 1 & 2 & 12 / 10 & 1 / 6 \\
+OpenWrt 22.03.7 tar & x86\_64 & opkg & 4.71 & 951 & 129 & 12 & wolfSSL, OpenSSL & 525.6 & 205 & 3 & 3 & 12 / 8 & 1 / 0 \\
+OpenWrt 21.02.7 tar & x86\_64 & opkg & 4.06 & 885 & 119 & 12 & wolfSSL, OpenSSL & 457.3 & 197 & 5 & 5 & 12 / 8 & 1 / 0 \\
+OpenWrt 23.05.5 SquashFS & x86\_64 & opkg & 109.05 & 1,069 & 150 & 12 & mbedTLS, OpenSSL & 537.2 & 245 & 1 & 2 & 12 / 10 & 1 / 0 \\
+OpenWrt 23.05.5 tar$^{\dagger}$ & aarch64 & opkg & 4.05 & 912 & 122 & 12 & mbedTLS, OpenSSL & 525.2 & 214 & 1 & 2 & 12 / 10 & 1 / 6 \\
+OpenWrt 23.05.5 SquashFS & aarch64 & opkg & 109.05 & 1,248 & 191 & 12 & mbedTLS, OpenSSL & 601.3 & 331 & 1 & 2 & 12 / 10 & 1 / 0 \\
+OpenWrt 23.05.5 tar & mips\_24kc & opkg & 4.84 & 1,003 & 141 & 13 & mbedTLS, OpenSSL & 589.4 & 229 & 1 & 2 & 13 / 11 & 1 / 0 \\
+OpenWrt 23.05.5 SquashFS & mips\_24kc & opkg & 109.05 & 1,003 & 141 & 13 & mbedTLS, OpenSSL & 528.5 & 229 & 1 & 2 & 13 / 11 & 1 / 0 \\
+Alpine 3.20.3 minirootfs & x86\_64 & apk & 3.49 & 87 & 13 & 14 & OpenSSL & 311.8 & 27 & 0 & 0 & 14 / 10 & 1 / 0 \\
+Alpine 3.18.9 minirootfs & x86\_64 & apk & 3.29 & 90 & 14 & 14 & OpenSSL & 303.8 & 27 & 0 & 0 & 14 / 10 & 1 / 0 \\
+Alpine 3.20.3 minirootfs$^{\dagger}$ & aarch64 & apk & 3.95 & 87 & 13 & 14 & OpenSSL & 330.5 & 42 & 0 & 0 & 14 / 10 & 1 / 6 \\
+Ubuntu 22.04.5 base & aarch64 & dpkg & 27.67 & 2,615 & 101 & 12 & OpenSSL & 2,490.9 & 25 & 3 & 3 & 12 / 8 & 1 / 0 \\
+\midrule
+\textbf{Total / Aggregate} & \textbf{3 Archs} & \textbf{3 DBs} & \textbf{387.54} & \textbf{10,886} & \textbf{1,261} & \textbf{152} & \textbf{3 Crypto Stacks} & \textbf{7,698.4} & \textbf{1,992} & \textbf{17} & \textbf{23} & \textbf{152 / 116} & \textbf{12 / 18} \\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\end{table*}
+
+Table~\ref{tab:realworld} summarizes the results:
+\begin{itemize}
+  \item \textbf{High-Throughput Multi-Architecture Extraction:} All 12 firmware images unpacked cleanly (\confirmed{}) in 7.70\,s total (\textbf{50.3\,MB/s} SI aggregate throughput). Each 109\,MB binary SquashFS image (x86\_64, ARM64, and MIPS big-endian) extracted and scanned in 529--601\,ms, extracting 1,261 software components and 152 cryptographic assets across \texttt{OpenSSL}, \texttt{mbedTLS} (OpenWrt 23.05), and \texttt{wolfSSL} (OpenWrt 21.02/22.03).
+  \item \textbf{Systematic Blind Spots in Auto-Generated SBOMs:} Across all 12 Syft-generated CycloneDX BOMs, Syft emitted \textbf{0 CBOM entries}; on the three model-augmented test images (each injected with 6 public Edge-AI models), Syft emitted only 2 partial AI-BOM entries per image (lacking \texttt{modelCard} fields, triggering 6 \texttt{A2} findings) while failing to bind any of the 6 injected model files (\texttt{A1}{=}18, \texttt{X2}{=}18 across the three augmented fixtures). Overall, \tool{} raised 1,992 findings (1,975 \confirmed{}, 17 \manual{}), including 152 undeclared crypto assets (\texttt{C1}), 116 deprecated ELF crypto symbols (\texttt{C2}), 12/12 SBOM$\leftrightarrow$CBOM contradictions (\texttt{X1}), and OpenWrt license gaps (\texttt{S4}, NTIA 0.71 vs.\ 0.86 on Alpine/Ubuntu).
+  \item \textbf{Multi-Format Edge-AI Extraction:} All 6 public AI models (24.8\,MB SI total) were extracted and SHA-256 hashed in \textbf{60.0\,ms}, recovering exact binary metadata including \texttt{TFL3} FlatBuffers magic, ONNX \texttt{opset=12} and producers (\texttt{CNTK} for \texttt{mnist-12.onnx}; \texttt{onnx-caffe2} for \texttt{squeezenet1.0-\allowbreak 12.onnx}), Safetensors framework metadata (\texttt{pt}), and GGUF~v3 structure (Appendix Table~\ref{tab:models}).
+\end{itemize}
+
+\subsection{RQ3: Qualitative Case Studies \& Error Analysis}
+
+\noindent\textbf{Case Study 1: Smart Edge Camera (\texttt{pipeline\_\allowbreak harness/\allowbreak tribom-verify/\allowbreak run.sh}).} Running \tool{}'s SafeIoT harness on the bundled edge-camera fixture completes in 10.3\,ms and produces 34 findings across all 18 rules (33 \confirmed{}, 1 \manual{}). Critically, inspecting the vendor's CycloneDX~1.6 BOM in isolation misses three severe cross-layer defects caught by \tool{}: (i)~\texttt{X1} proves the CBOM's \texttt{TLSv1.3} claim is impossible because the device ships \texttt{OpenSSL 1.0.2u} alongside \texttt{mosquitto.\allowbreak conf} forcing \texttt{TLSv1.1}; (ii)~\texttt{X2} identifies three on-device models (\texttt{person\_\allowbreak detect.onnx}, \texttt{wakeword\_\allowbreak shadow.tflite}, and malicious-pickle \texttt{legacy\_\allowbreak classifier.pkl}) with zero matching inference runtimes in the SBOM; and (iii)~\texttt{X3} flags that \texttt{person\_\allowbreak detect.onnx} claims \texttt{signed=true} with neither a detached signature file nor a CBOM signing certificate link.
+
+\noindent\textbf{Case Study 2: Epistemic Honesty on Real Distro Backports.} Across our 12 real firmware images, \tool{} detected 23 \texttt{S5} CVE matches and automatically separated 6 unpatched upstream alerts (\confirmed{}: \texttt{mbedtls} $< 3.6.0$ \texttt{CVE-2024-28960} across all six OpenWrt~23.05.5 artifacts) from \textbf{17 distro-backported alerts routed to \manual{}}. Notably, OpenWrt~23.05.5 ships \texttt{dropbear}~\texttt{2022.82-6}, whose upstream version is vulnerable to the Terrapin SSH attack (\texttt{CVE-2023-48795}, fixed upstream in \texttt{2024.84}~\cite{baumer2024terrapin}), yet OpenWrt backported Strict KEX into revision \texttt{-6}. Similarly, Ubuntu~22.04.5 ARM64 ships \texttt{openssl}~\texttt{3.0.2-0ubuntu1.*}, where all 3 matched upstream OpenSSL CVEs (\texttt{CVE-2022-3602}, \texttt{CVE-2023-0286}, \texttt{CVE-2023-0464}) are backport-patched by Canonical (and \texttt{CVE-2023-0464} additionally carries an explicit X.509 policy-check precondition). Routing these 17 matches to \manual{} prevents false-positive CI failures while preserving audit traceability.
+
+\noindent\textbf{Error Analysis.} Our empirical evaluation surfaced two nuanced edge cases that inform future work: (1)~Syft reports kernel modules and virtual packages in OpenWrt \texttt{opkg} that do not map 1:1 to normalized user-space entries, producing 50--113 \texttt{S2} phantom findings per OpenWrt image when auditing raw Syft BOMs; aligning virtual package resolution with \texttt{opkg} \texttt{Provides:} headers will reduce noise. (2)~The public \texttt{stories15M-\allowbreak q4\_0.gguf} file omits optional \texttt{general.\allowbreak license} and uses GGUF metadata ordering where unsupported array types terminate key-value scanning early, leaving \texttt{architecture=null} while still confirming format, SHA-256, and runtime dependency (\texttt{llama.cpp}).
+
+\section{Pipeline Integration, Limitations, and Related Work}
+\label{sec:discussion}
+
+\noindent\textbf{SafeIoT CI/CD Integration \& Extensibility.} \tool{} follows \texttt{safeiot-\allowbreak supply-\allowbreak chain-\allowbreak pipeline}~\cite{safeiot_pipeline} (stages \texttt{1\_\allowbreak analysis\_\allowbreak object/} to \texttt{4\_\allowbreak analysis\_\allowbreak output/} and \texttt{pipeline\_\allowbreak harness/\allowbreak tribom-\allowbreak verify/\allowbreak run.sh}), emitting JSON, Markdown, and SARIF~2.1.0 with a \texttt{-{}-fail-on-high} CI gate for \confirmed{} high/critical findings. New package DBs, crypto parsers, model formats, or rules plug in as pure-Python functions with zero external dependencies.
+
+\noindent\textbf{Limitations \& Threats to Validity.} Consistent with our epistemic design, we state five explicit boundaries: (1)~\emph{Benchmark Validity:} \bench{} is author-constructed, so $F_1{=}1.000$ verifies rule correctness rather than real-world recall; public firmware images lack independent ground-truth BOM labels for field FNR measurement. (2)~\emph{Offline CVE Snapshot:} The built-in DB holds 24 curated NVD-verified IoT CVEs for deterministic offline CI; live OSV/NVD feeds can plug in while preserving backport/precondition routing. (3)~\emph{Static Reachability, Signatures \& Legal Scoping:} ELF symbol checks confirm compiled-in primitives, not active reachability; \texttt{X3} checks signature-file/reference presence and matched-cert validity without resolving dangling refs or verifying cryptographic signatures; and \texttt{X4} checks EU AI Act Annex~IV indicators on missing AI-BOMs and declared non-cloud entries without automated Article~11 high-risk classification. (4)~\emph{Stripped Binaries:} Statically linked, bannerless binaries require \manual{}. (5)~\emph{Encrypted Firmware:} High-entropy blobs ($H{>}7.85$) return \unverifiable{} (\texttt{U1}) until vendor-decrypted.
+
+\noindent\textbf{Related Work.} Prior IoT firmware security frameworks such as Costin et al.~\cite{costin2014largescale} and Firmadyne~\cite{chen2016firmadyne} focus on dynamic emulation and vulnerability discovery rather than BOM verification. Differential SBOM correctness studies~\cite{yu2024sbom} and JBomAudit~\cite{xiao2025jbomaudit} exposed widespread discrepancies in generated and Java Maven SBOMs, directly inspiring our discrepancy taxonomy and explicit \unverifiable{} classification; \tool{} extends this paradigm from Java JAR SBOMs to multi-architecture embedded IoT filesystems and adds CBOM, AI-BOM, and Cross-BOM verification. Industry tools such as Syft~\cite{anchore_syft}, Trivy~\cite{aquasec_trivy}, CBOMkit~\cite{ibm_cbomkit}, and ModelScan~\cite{protectai_modelscan} each address a single layer, whereas \tool{} unifies all three layers and enforces cross-layer consistency.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \tool{}, a zero-dependency verification framework for IoT SBOM, CBOM, and AI-BOM artifacts built for the SafeIoT CI/CD pipeline. Grounding 18 deterministic rules---including four Cross-BOM checks---in multi-architecture device evidence and tri-state epistemic transparency, \tool{} attains $F_1{=}1.000$ on controlled \bench{} ($+18.5$\,pp from Cross-BOM) and scales across 12 public firmware images and 6 Edge-AI models at 50.3\,MB/s. Code and benchmarks are MIT-licensed.
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\section{Reproducibility and Real-World Edge-AI Model Extraction}
+\label{app:repro}
+
+\noindent\textbf{Artifact Availability \& Licensing.} \tool{} is released under the MIT license with zero external Python runtime dependencies (Python~3.10+ stdlib) and follows the official SafeIoT supply-chain pipeline specification~\cite{safeiot_pipeline}. All 31 unit and security regression tests (covering ZipSlip/TarSlip/symlink blocking, archive-bomb caps, SquashFS preflight, bounded pickle scanning, Git-date rejection, and backport/conditional CVE routing) run in $<$2\,s locally:
+{\fontsize{6.6}{7.8}\selectfont\begin{verbatim}
+PYTHONPATH=3_security_analysis/tribom-verify \
+  python3 -m unittest discover -s tests -v
+./pipeline_harness/tribom-verify/run.sh
+python3 benchmarks/eval_realworld_and_baselines.py \
+  --out-json benchmarks/results/eval-results.json
+\end{verbatim}}
+
+\noindent\textbf{Per-Rule \bench{} Breakdown.} On \bench{} (24 cases, 32 positive ground-truth rule instances, 424 negative instances), \tool{} achieves zero false positives and zero false negatives on every individual rule: \texttt{S1}(2), \texttt{S2}(2), \texttt{S3}(1), \texttt{S4}(1), \texttt{S5}(3), \texttt{C1}(1), \texttt{C2}(2), \texttt{C3}(2), \texttt{C4}(1), \texttt{C5}(1), \texttt{A1}(1), \texttt{A2}(1), \texttt{A3}(2), \texttt{A4}(1), \texttt{X1}(3), \texttt{X2}(2), \texttt{X3}(1), \texttt{X4}(4), and epistemic boundary \texttt{U1}(1). All four isolated in-domain ablations (SBOM-only, CBOM-only, AI-BOM-only, and S+C+A without Cross-BOM) achieve $P{=}1.000, R{=}1.000, F_1{=}1.000$ on their respective rule subsets, confirming that the $-18.5$\,pp unified $F_1$ drop when omitting Cross-BOM rules arises purely from cross-layer contradictions invisible to single-layer checkers.
+
+\noindent\textbf{Real Public Edge-AI Model Extraction Details.} Table~\ref{tab:models} reports the exact binary metadata extracted by \tool{}'s zero-dependency AI-BOM extractor across all 6 real public Edge-AI models evaluated in Section~\ref{sec:eval} (24.8\,MB total, extracted and SHA-256 hashed in 60.01\,ms).
+
+\begin{table}[h]
+\centering
+\caption{Binary metadata extracted from 6 real public Edge-AI models (60.01\,ms total batch time, zero ML framework imports).}
+\label{tab:models}
+\vspace{-4pt}
+\fontsize{6.6}{7.8}\selectfont
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}l l r l l@{}}
+\toprule
+\textbf{Model File} & \textbf{Fmt.} & \textbf{KB (SI)} & \textbf{Extracted Metadata} & \textbf{Req.\ Runtime} \\
+\midrule
+\texttt{hello\_world\_int8.tflite} & tflite & 2.7 & \texttt{TFL3} magic & \texttt{tflite-runtime} \\
+\texttt{person\_detect.tflite} & tflite & 300.6 & \texttt{TFL3} magic & \texttt{tflite-runtime} \\
+\texttt{mnist-12.onnx} & onnx & 26.1 & \texttt{opset=12}, \texttt{CNTK} & \texttt{onnxruntime} \\
+\texttt{squeezenet1.0-12.onnx} & onnx & 4,953.0 & \texttt{opset=12}, \texttt{caffe2} & \texttt{onnxruntime} \\
+\texttt{tiny\_gpt2.safetensors} & safet. & 453.9 & JSON, \texttt{arch=pt} & \texttt{safetensors} \\
+\texttt{stories15M-q4\_0.gguf} & gguf & 19,077.3 & GGUF, SHA-256 & \texttt{llama.cpp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Cryptographic Provider \& CVE Verification Summary.} Across the 12 real public firmware images, \tool{} confirmed: (i)~OpenWrt~23.05.5 (x86\_64, ARM64, MIPS) ships \texttt{mbedTLS} + \texttt{OpenSSL} symbols and flags \texttt{mbedtls} (\texttt{CVE-2024-28960}, \confirmed{}) alongside \texttt{dropbear}~\texttt{2022.82-6} (\texttt{CVE-2023-48795}, \manual{}); (ii)~OpenWrt~22.03.7 and 21.02.7 ship \texttt{wolfSSL} + \texttt{OpenSSL} symbols and flag 3 and 5 backport-revision CVEs respectively (\manual{}); (iii)~Alpine~3.18.9/3.20.3 (x86\_64, ARM64) achieve 0 known CVE matches on current packages while exposing 14 undeclared OpenSSL ELF crypto primitives (\texttt{C1}) and 10 deprecated symbols (\texttt{C2}); and (iv)~Ubuntu~22.04.5 ARM64 routes all 3 Canonical-backported \texttt{dpkg} OpenSSL CVEs (\texttt{CVE-2022-3602}, \texttt{CVE-2023-0286}, \texttt{CVE-2023-0464}) to \manual{}.
+
+\end{document}
