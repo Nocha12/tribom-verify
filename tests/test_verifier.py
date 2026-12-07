@@ -161,10 +161,10 @@ class TestVerifier(unittest.TestCase):
             (root / "usr/lib/opkg/status").write_text(
                 "Package: libopenssl1.1\nVersion: 1.0.2u-1\nLicense: OpenSSL\n\n"
                 "Package: busybox\nVersion: 1.35.0-1\nLicense: GPL-2.0-only\n\n"
-                "Package: dnsmasq\nVersion: 2.78-1\nLicense: GPL-2.0-only\n\n"
+                "Package: dnsmasq\nVersion: 2.77-1\nLicense: GPL-2.0-only\n\n"
             )
             # BOM: omits dnsmasq (S1), declares phantom curl (S2), wrong openssl version 3.0.15 (S3),
-            # wrong license MIT for busybox (S4), and actual openssl 1.0.2u + dnsmasq 2.78 have known CVEs (S5)
+            # wrong license MIT for busybox (S4), and actual openssl 1.0.2u + dnsmasq 2.77 have known CVEs (S5)
             bom = {
                 "bomFormat": "CycloneDX",
                 "specVersion": "1.6",

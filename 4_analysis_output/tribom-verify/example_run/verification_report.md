@@ -2,8 +2,8 @@
 
 - **Artifact**: `1_analysis_object/tribom-verify/samples/smart-edge-camera/rootfs`
 - **BOM(s)**: `1_analysis_object/tribom-verify/samples/smart-edge-camera/vendor_bom.cdx.json`
-- **Unpack Status**: `AUTOMATED_CONFIRMED` (7 files, 1,916 bytes)
-- **Runtime**: 13.3 ms
+- **Unpack Status**: `AUTOMATED_CONFIRMED` (7 files, 2,013 bytes)
+- **Runtime**: 15.6 ms
 
 ## Evidence vs Declared Summary
 | Layer | Observed on Device | Declared in BOM | Findings |
@@ -34,9 +34,9 @@
 | `S3` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `openssl` | Software version mismatch for openssl |
 | `S4` | SBOM | **MEDIUM** | `AUTOMATED_CONFIRMED` | `openssl` | License mismatch for openssl |
 | `S5` | SBOM | **HIGH** | `MANUAL_REVIEW_REQUIRED` | `busybox` | Vulnerable component busybox@1.35.0 (CVE-2022-28391) |
-| `S5` | SBOM | **CRITICAL** | `AUTOMATED_CONFIRMED` | `dnsmasq` | Vulnerable component dnsmasq@2.78 (CVE-2017-14491) |
-| `S5` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `dnsmasq` | Vulnerable component dnsmasq@2.78 (CVE-2020-25681) |
-| `S5` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `dnsmasq` | Vulnerable component dnsmasq@2.78 (CVE-2023-28450) |
+| `S5` | SBOM | **CRITICAL** | `AUTOMATED_CONFIRMED` | `dnsmasq` | Vulnerable component dnsmasq@2.77 (CVE-2017-14491) |
+| `S5` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `dnsmasq` | Vulnerable component dnsmasq@2.77 (CVE-2020-25681) |
+| `S5` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `dnsmasq` | Vulnerable component dnsmasq@2.77 (CVE-2023-28450) |
 | `S5` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `mosquitto` | Vulnerable component mosquitto@2.0.15 (CVE-2023-3592) |
 | `S5` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `mosquitto` | Vulnerable component mosquitto@2.0.15 (CVE-2023-28366) |
 | `S5` | SBOM | **HIGH** | `AUTOMATED_CONFIRMED` | `openssl` | Vulnerable component openssl@1.0.2u (CVE-2022-0778) |

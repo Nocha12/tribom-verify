@@ -44,7 +44,7 @@ def main() -> int:
     (root / "usr/lib/opkg/status").write_text(
         "Package: libopenssl1.0\nVersion: 1.0.2u-1\nLicense: OpenSSL\n\n"
         "Package: busybox\nVersion: 1.35.0-4\nLicense: GPL-2.0-only\n\n"
-        "Package: dnsmasq\nVersion: 2.78-1\nLicense: GPL-2.0-only\n\n"
+        "Package: dnsmasq\nVersion: 2.77-1\nLicense: GPL-2.0-only\n\n"
         "Package: mosquitto-ssl\nVersion: 2.0.15-1\nLicense: EPL-2.0\n\n",
         encoding="utf-8",
     )

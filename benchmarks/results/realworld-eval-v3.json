@@ -1,0 +1,1612 @@
+{
+  "tribom_bench": {
+    "full": {
+      "cases_evaluated": 24,
+      "exact_case_matches": 24,
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "tn": 424,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "epistemic_accuracy": 1.0,
+      "total_runtime_ms": 30.71,
+      "per_domain": {
+        "SBOM": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CBOM": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AI-BOM": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CROSS-BOM": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "per_rule": {
+        "S1": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22
+        },
+        "S2": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22
+        },
+        "S3": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "S4": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "S5": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 21
+        },
+        "C1": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "C2": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22
+        },
+        "C3": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22
+        },
+        "C4": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "C5": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "A1": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "A2": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "A3": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22
+        },
+        "A4": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "X1": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 21
+        },
+        "X2": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 22
+        },
+        "X3": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        },
+        "X4": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20
+        },
+        "U1": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 23
+        }
+      },
+      "cases": [
+        {
+          "case_id": "aibom_a1_shadow_models",
+          "category": "aibom",
+          "expected": [
+            "A1",
+            "X2",
+            "X4"
+          ],
+          "observed": [
+            "A1",
+            "X2",
+            "X4"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.92
+        },
+        {
+          "case_id": "aibom_a2_missing_metadata",
+          "category": "aibom",
+          "expected": [
+            "A2",
+            "X4"
+          ],
+          "observed": [
+            "A2",
+            "X4"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.47
+        },
+        {
+          "case_id": "aibom_a3_hash_opset_drift",
+          "category": "aibom",
+          "expected": [
+            "A3"
+          ],
+          "observed": [
+            "A3"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.47
+        },
+        {
+          "case_id": "aibom_a4_pickle_backdoor",
+          "category": "aibom",
+          "expected": [
+            "A4"
+          ],
+          "observed": [
+            "A4"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.52
+        },
+        {
+          "case_id": "cbom_c1_undeclared_crypto",
+          "category": "cbom",
+          "expected": [
+            "C1"
+          ],
+          "observed": [
+            "C1"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 5.0
+        },
+        {
+          "case_id": "cbom_c2_deprecated_tls_ssh",
+          "category": "cbom",
+          "expected": [
+            "C2",
+            "X4"
+          ],
+          "observed": [
+            "C2",
+            "X4"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.66
+        },
+        {
+          "case_id": "cbom_c3_weak_rsa1024",
+          "category": "cbom",
+          "expected": [
+            "C3"
+          ],
+          "observed": [
+            "C3"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 2.89
+        },
+        {
+          "case_id": "cbom_c4_hardcoded_key_selfsigned",
+          "category": "cbom",
+          "expected": [
+            "C4",
+            "X4"
+          ],
+          "observed": [
+            "C4",
+            "X4"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 3.04
+        },
+        {
+          "case_id": "cbom_c5_phantom_tls13",
+          "category": "cbom",
+          "expected": [
+            "C5"
+          ],
+          "observed": [
+            "C5"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.38
+        },
+        {
+          "case_id": "clean_01_openwrt_router",
+          "category": "clean",
+          "expected": [],
+          "observed": [],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 3.34
+        },
+        {
+          "case_id": "clean_02_edge_onnx_cam",
+          "category": "clean",
+          "expected": [],
+          "observed": [],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 3.44
+        },
+        {
+          "case_id": "clean_03_edge_tflite_spdx",
+          "category": "clean",
+          "expected": [],
+          "observed": [],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.67
+        },
+        {
+          "case_id": "clean_04_gguf_pqc_ready",
+          "category": "clean",
+          "expected": [],
+          "observed": [],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.56
+        },
+        {
+          "case_id": "cross_x1_empty_cbom_with_crypto_lib",
+          "category": "cross-bom",
+          "expected": [
+            "X1"
+          ],
+          "observed": [
+            "X1"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.24
+        },
+        {
+          "case_id": "cross_x1_tls13_and_pqc_on_old_openssl",
+          "category": "cross-bom",
+          "expected": [
+            "S5",
+            "X1"
+          ],
+          "observed": [
+            "S5",
+            "X1"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.27
+        },
+        {
+          "case_id": "cross_x2_onnx_opset_runtime_mismatch",
+          "category": "cross-bom",
+          "expected": [
+            "X2"
+          ],
+          "observed": [
+            "X2"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.44
+        },
+        {
+          "case_id": "cross_x3_weak_model_signing_chain",
+          "category": "cross-bom",
+          "expected": [
+            "C2",
+            "C3",
+            "X3"
+          ],
+          "observed": [
+            "C2",
+            "C3",
+            "X3"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 3.35
+        },
+        {
+          "case_id": "epistemic_m1_stripped_elf_dtneeded",
+          "category": "epistemic",
+          "expected": [
+            "S1",
+            "S2",
+            "X1"
+          ],
+          "observed": [
+            "S1",
+            "S2",
+            "X1"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.26
+        },
+        {
+          "case_id": "epistemic_u1_encrypted_and_cloud",
+          "category": "epistemic",
+          "expected": [
+            "A3",
+            "U1"
+          ],
+          "observed": [
+            "A3",
+            "U1"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 1.37
+        },
+        {
+          "case_id": "sbom_s1_missing_pkg",
+          "category": "sbom",
+          "expected": [
+            "S1"
+          ],
+          "observed": [
+            "S1"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.4
+        },
+        {
+          "case_id": "sbom_s2_phantom_pkg",
+          "category": "sbom",
+          "expected": [
+            "S2"
+          ],
+          "observed": [
+            "S2"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.29
+        },
+        {
+          "case_id": "sbom_s3_version_spoof",
+          "category": "sbom",
+          "expected": [
+            "S3",
+            "S5"
+          ],
+          "observed": [
+            "S3",
+            "S5"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.22
+        },
+        {
+          "case_id": "sbom_s4_license_conflict",
+          "category": "sbom",
+          "expected": [
+            "S4"
+          ],
+          "observed": [
+            "S4"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.23
+        },
+        {
+          "case_id": "sbom_s5_multi_cve",
+          "category": "sbom",
+          "expected": [
+            "S5"
+          ],
+          "observed": [
+            "S5"
+          ],
+          "exact_match": true,
+          "false_positives": [],
+          "false_negatives": [],
+          "runtime_ms": 0.26
+        }
+      ]
+    },
+    "ablations_unified_coverage": {
+      "TriBOM-Verify (Full)": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "total_runtime_ms": 30.71
+      },
+      "SBOM-only": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 22,
+        "precision": 1.0,
+        "recall": 0.3125,
+        "f1": 0.4762,
+        "fpr": 0.0,
+        "fnr": 0.6875,
+        "total_runtime_ms": 25.12
+      },
+      "CBOM-only": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 25,
+        "precision": 1.0,
+        "recall": 0.2188,
+        "f1": 0.359,
+        "fpr": 0.0,
+        "fnr": 0.7812,
+        "total_runtime_ms": 28.67
+      },
+      "AI-BOM-only": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 27,
+        "precision": 1.0,
+        "recall": 0.1562,
+        "f1": 0.2703,
+        "fpr": 0.0,
+        "fnr": 0.8438,
+        "total_runtime_ms": 25.99
+      },
+      "No Cross-BOM (S+C+A)": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 10,
+        "precision": 1.0,
+        "recall": 0.6875,
+        "f1": 0.8148,
+        "fpr": 0.0,
+        "fnr": 0.3125,
+        "total_runtime_ms": 26.88
+      }
+    },
+    "ablations_in_domain": {
+      "SBOM-only (in-domain S1-S5/U1)": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "total_runtime_ms": 26.77
+      },
+      "CBOM-only (in-domain C1-C5)": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "total_runtime_ms": 25.95
+      },
+      "AI-BOM-only (in-domain A1-A4)": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "total_runtime_ms": 26.78
+      },
+      "S+C+A (in-domain without Cross-BOM)": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "total_runtime_ms": 27.82
+      }
+    },
+    "baselines": {
+      "syft": {
+        "tool": "syft",
+        "supported_domains": [
+          "SBOM"
+        ],
+        "unsupported_domains": [
+          "CBOM",
+          "AI-BOM",
+          "Cross-BOM"
+        ],
+        "note": "Primary comparison reports SBOM-only rules (S1-S5) fairly; CBOM/AI-BOM/Cross-BOM are N/A for SBOM-only scanners. S2 FPs occur where scanner does not parse OpenWrt opkg metadata.",
+        "sbom_only_metrics": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 4,
+          "tn": 111,
+          "precision": 1.0,
+          "recall": 0.5556,
+          "f1": 0.7143,
+          "fpr": 0.0,
+          "fnr": 0.4444
+        },
+        "unified_18_rule_coverage": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 27,
+          "tn": 424,
+          "precision": 1.0,
+          "recall": 0.1562,
+          "f1": 0.2703
+        },
+        "runtime_ms": 19213.52
+      },
+      "trivy": {
+        "tool": "trivy",
+        "supported_domains": [
+          "SBOM"
+        ],
+        "unsupported_domains": [
+          "CBOM",
+          "AI-BOM",
+          "Cross-BOM"
+        ],
+        "note": "Primary comparison reports SBOM-only rules (S1-S5) fairly; CBOM/AI-BOM/Cross-BOM are N/A for SBOM-only scanners. S2 FPs occur where scanner does not parse OpenWrt opkg metadata.",
+        "sbom_only_metrics": {
+          "tp": 2,
+          "fp": 21,
+          "fn": 7,
+          "tn": 90,
+          "precision": 0.087,
+          "recall": 0.2222,
+          "f1": 0.125,
+          "fpr": 0.1892,
+          "fnr": 0.7778
+        },
+        "unified_18_rule_coverage": {
+          "tp": 2,
+          "fp": 21,
+          "fn": 30,
+          "tn": 403,
+          "precision": 0.087,
+          "recall": 0.0625,
+          "f1": 0.0727
+        },
+        "runtime_ms": 952.42
+      }
+    }
+  },
+  "real_world_iot": [
+    {
+      "artifact_id": "openwrt-23.05.5-x86-64",
+      "arch": "x86_64",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-rootfs-tar",
+      "crypto_providers": [
+        "mbedtls",
+        "openssl"
+      ],
+      "size_bytes": 4322570,
+      "sha256": "383311300e1fd796",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 936,
+      "extract_ms": 495.43,
+      "software_observed": 127,
+      "crypto_observed": 12,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1562(opkg)",
+        "busybox@1.36.1(opkg)",
+        "ca-bundle@20230311(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.90(opkg)",
+        "dropbear@2022.82(opkg)",
+        "e2fsprogs@1.47.0(opkg)",
+        "firewall4@2023-09-01-598d9fbb(opkg)",
+        "fstools@2023-02-28-bfe882d5(opkg)",
+        "fwtool@2019-11-12-8f7fe925(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:ChaCha20-Poly1305",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 962.34,
+        "syft_declared_sw": 308,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 2,
+        "tribom_runtime_ms": 415.23,
+        "tribom_findings_on_syft_bom": 220,
+        "rule_counts": {
+          "S2": 53,
+          "S4": 127,
+          "S5": 1,
+          "C1": 12,
+          "C2": 10,
+          "C3": 1,
+          "A1": 6,
+          "A2": 2,
+          "X1": 1,
+          "X2": 6,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 219,
+          "MANUAL_REVIEW_REQUIRED": 1
+        },
+        "s5_cves_detected": [
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "openwrt-22.03.7-x86-64",
+      "arch": "x86_64",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-rootfs-tar",
+      "crypto_providers": [
+        "openssl",
+        "wolfssl"
+      ],
+      "size_bytes": 4707236,
+      "sha256": "a5fb7e4b7d4c304f",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 951,
+      "extract_ms": 518.48,
+      "software_observed": 129,
+      "crypto_observed": 12,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1506(opkg)",
+        "busybox@1.35.0(opkg)",
+        "ca-bundle@20230311(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.86(opkg)",
+        "dropbear@2022.82(opkg)",
+        "e2fsprogs@1.46.5(opkg)",
+        "firewall4@2022-10-18-7ae5e14b(opkg)",
+        "fstools@2022-06-02-93369be0(opkg)",
+        "fwtool@2019-11-12-8f7fe925(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:AES-256-GCM",
+        "algorithm-symbol:SHA-256",
+        "algorithm-symbol:ChaCha20-Poly1305"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 862.45,
+        "syft_declared_sw": 309,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 366.39,
+        "tribom_findings_on_syft_bom": 205,
+        "rule_counts": {
+          "S2": 50,
+          "S4": 129,
+          "S5": 3,
+          "C1": 12,
+          "C2": 8,
+          "C3": 1,
+          "X1": 1,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 202,
+          "MANUAL_REVIEW_REQUIRED": 3
+        },
+        "s5_cves_detected": [
+          "busybox:(CVE-2022-28391)(MANUAL_REVIEW_REQUIRED)",
+          "dnsmasq:(CVE-2023-28450)(MANUAL_REVIEW_REQUIRED)",
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "openwrt-21.02.7-x86-64",
+      "arch": "x86_64",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-rootfs-tar",
+      "crypto_providers": [
+        "openssl",
+        "wolfssl"
+      ],
+      "size_bytes": 4061090,
+      "sha256": "876f179f0bfde1f3",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 885,
+      "extract_ms": 453.24,
+      "software_observed": 119,
+      "crypto_observed": 12,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1452(opkg)",
+        "busybox@1.33.2(opkg)",
+        "ca-bundle@20211016(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.85(opkg)",
+        "dropbear@2020.81(opkg)",
+        "e2fsprogs@1.45.6(opkg)",
+        "firewall@2021-03-23-61db17ed(opkg)",
+        "fstools@2021-01-04-c53b1882(opkg)",
+        "fwtool@2019-11-12-8f7fe925(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:AES-256-GCM",
+        "algorithm-symbol:SHA-256",
+        "algorithm-symbol:ChaCha20-Poly1305"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 952.29,
+        "syft_declared_sw": 289,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 316.19,
+        "tribom_findings_on_syft_bom": 196,
+        "rule_counts": {
+          "S2": 50,
+          "S4": 119,
+          "S5": 4,
+          "C1": 12,
+          "C2": 8,
+          "C3": 1,
+          "X1": 1,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 192,
+          "MANUAL_REVIEW_REQUIRED": 4
+        },
+        "s5_cves_detected": [
+          "busybox:(CVE-2022-28391)(MANUAL_REVIEW_REQUIRED)",
+          "dnsmasq:(CVE-2023-28450)(MANUAL_REVIEW_REQUIRED)",
+          "dropbear:(CVE-2021-36369)(MANUAL_REVIEW_REQUIRED)",
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "openwrt-23.05.5-x86-64-squashfs",
+      "arch": "x86_64",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-squashfs",
+      "crypto_providers": [
+        "mbedtls",
+        "openssl"
+      ],
+      "size_bytes": 109051904,
+      "sha256": "c27bb3ab1f955b46",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 1069,
+      "extract_ms": 494.04,
+      "software_observed": 150,
+      "crypto_observed": 12,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1562(opkg)",
+        "bnx2-firmware@20230804(opkg)",
+        "busybox@1.36.1(opkg)",
+        "ca-bundle@20230311(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.90(opkg)",
+        "dropbear@2022.82(opkg)",
+        "e2fsprogs@1.47.0(opkg)",
+        "firewall4@2023-09-01-598d9fbb(opkg)",
+        "fstools@2023-02-28-bfe882d5(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:ChaCha20-Poly1305",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 949.48,
+        "syft_declared_sw": 369,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 412.88,
+        "tribom_findings_on_syft_bom": 244,
+        "rule_counts": {
+          "S2": 68,
+          "S4": 150,
+          "S5": 1,
+          "C1": 12,
+          "C2": 10,
+          "C3": 1,
+          "X1": 1,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 243,
+          "MANUAL_REVIEW_REQUIRED": 1
+        },
+        "s5_cves_detected": [
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "openwrt-23.05.5-arm64",
+      "arch": "aarch64",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-rootfs-tar",
+      "crypto_providers": [
+        "mbedtls",
+        "openssl"
+      ],
+      "size_bytes": 4049487,
+      "sha256": "bfce31bd8c9806c9",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 912,
+      "extract_ms": 528.66,
+      "software_observed": 122,
+      "crypto_observed": 12,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1562(opkg)",
+        "blkid@2.39(opkg)",
+        "busybox@1.36.1(opkg)",
+        "ca-bundle@20230311(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.90(opkg)",
+        "dropbear@2022.82(opkg)",
+        "e2fsprogs@1.47.0(opkg)",
+        "firewall4@2023-09-01-598d9fbb(opkg)",
+        "fstools@2023-02-28-bfe882d5(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:ChaCha20-Poly1305",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 949.98,
+        "syft_declared_sw": 296,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 2,
+        "tribom_runtime_ms": 440.48,
+        "tribom_findings_on_syft_bom": 213,
+        "rule_counts": {
+          "S2": 51,
+          "S4": 122,
+          "S5": 1,
+          "C1": 12,
+          "C2": 10,
+          "C3": 1,
+          "A1": 6,
+          "A2": 2,
+          "X1": 1,
+          "X2": 6,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 212,
+          "MANUAL_REVIEW_REQUIRED": 1
+        },
+        "s5_cves_detected": [
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "openwrt-23.05.5-arm64-squashfs",
+      "arch": "aarch64",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-squashfs",
+      "crypto_providers": [
+        "mbedtls",
+        "openssl"
+      ],
+      "size_bytes": 109051904,
+      "sha256": "370ae1bc65e39162",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 1248,
+      "extract_ms": 580.01,
+      "software_observed": 191,
+      "crypto_observed": 12,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1562(opkg)",
+        "blkid@2.39(opkg)",
+        "busybox@1.36.1(opkg)",
+        "ca-bundle@20230311(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.90(opkg)",
+        "dropbear@2022.82(opkg)",
+        "e2fsprogs@1.47.0(opkg)",
+        "firewall4@2023-09-01-598d9fbb(opkg)",
+        "fstools@2023-02-28-bfe882d5(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:ChaCha20-Poly1305",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 1000.55,
+        "syft_declared_sw": 496,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 480.29,
+        "tribom_findings_on_syft_bom": 330,
+        "rule_counts": {
+          "S2": 113,
+          "S4": 191,
+          "S5": 1,
+          "C1": 12,
+          "C2": 10,
+          "C3": 1,
+          "X1": 1,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 329,
+          "MANUAL_REVIEW_REQUIRED": 1
+        },
+        "s5_cves_detected": [
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "openwrt-23.05.5-mips-be",
+      "arch": "mips_24kc",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-rootfs-tar",
+      "crypto_providers": [
+        "mbedtls",
+        "openssl"
+      ],
+      "size_bytes": 4842208,
+      "sha256": "daa28ee0326df5d9",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 1003,
+      "extract_ms": 587.23,
+      "software_observed": 141,
+      "crypto_observed": 13,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1562(opkg)",
+        "busybox@1.36.1(opkg)",
+        "ca-bundle@20230311(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.90(opkg)",
+        "dropbear@2022.82(opkg)",
+        "e2fsprogs@1.47.0(opkg)",
+        "firewall4@2023-09-01-598d9fbb(opkg)",
+        "fstools@2023-02-28-bfe882d5(opkg)",
+        "fwtool@2019-11-12-8f7fe925(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:ChaCha20-Poly1305",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 959.52,
+        "syft_declared_sw": 342,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 422.64,
+        "tribom_findings_on_syft_bom": 228,
+        "rule_counts": {
+          "S2": 59,
+          "S4": 141,
+          "S5": 1,
+          "C1": 13,
+          "C2": 11,
+          "C3": 1,
+          "X1": 1,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 227,
+          "MANUAL_REVIEW_REQUIRED": 1
+        },
+        "s5_cves_detected": [
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "openwrt-23.05.5-mips-be-squashfs",
+      "arch": "mips_24kc",
+      "pkg_mgr": "opkg",
+      "kind": "openwrt-squashfs",
+      "crypto_providers": [
+        "mbedtls",
+        "openssl"
+      ],
+      "size_bytes": 109051904,
+      "sha256": "950994a116956f1c",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 1003,
+      "extract_ms": 514.76,
+      "software_observed": 141,
+      "crypto_observed": 13,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "base-files@1562(opkg)",
+        "busybox@1.36.1(opkg)",
+        "ca-bundle@20230311(opkg)",
+        "cgi-io@2022-08-10-901b0f04(opkg)",
+        "dnsmasq@2.90(opkg)",
+        "dropbear@2022.82(opkg)",
+        "e2fsprogs@1.47.0(opkg)",
+        "firewall4@2023-09-01-598d9fbb(opkg)",
+        "fstools@2023-02-28-bfe882d5(opkg)",
+        "fwtool@2019-11-12-8f7fe925(opkg)"
+      ],
+      "sample_crypto": [
+        "certificate:ACCVRAIZ1",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:AES-GCM",
+        "algorithm-symbol:ChaCha20-Poly1305",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 954.62,
+        "syft_declared_sw": 342,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 424.89,
+        "tribom_findings_on_syft_bom": 228,
+        "rule_counts": {
+          "S2": 59,
+          "S4": 141,
+          "S5": 1,
+          "C1": 13,
+          "C2": 11,
+          "C3": 1,
+          "X1": 1,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 227,
+          "MANUAL_REVIEW_REQUIRED": 1
+        },
+        "s5_cves_detected": [
+          "dropbear:(CVE-2023-48795)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.7143,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "alpine-3.20.3-x86-64",
+      "arch": "x86_64",
+      "pkg_mgr": "apk",
+      "kind": "alpine-rootfs-tar",
+      "crypto_providers": [
+        "openssl"
+      ],
+      "size_bytes": 3490290,
+      "sha256": "d4e6fd67dcf75e40",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 87,
+      "extract_ms": 310.44,
+      "software_observed": 13,
+      "crypto_observed": 14,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "alpine-baselayout@3.6.5(apk)",
+        "alpine-baselayout-data@3.6.5(apk)",
+        "alpine-keys@2.4(apk)",
+        "apk-tools@2.14.4(apk)",
+        "busybox@1.36.1(apk)",
+        "busybox-binsh@1.36.1(apk)",
+        "ca-certificates-bundle@20240705(apk)",
+        "musl@1.2.5(apk)",
+        "musl-utils@1.2.5(apk)",
+        "openssl@3.3.2(apk)"
+      ],
+      "sample_crypto": [
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:SHA-256",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:Blowfish",
+        "algorithm-symbol:AES-256-GCM"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 772.6,
+        "syft_declared_sw": 15,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 250.99,
+        "tribom_findings_on_syft_bom": 27,
+        "rule_counts": {
+          "S2": 1,
+          "C1": 14,
+          "C2": 10,
+          "C3": 1,
+          "X1": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 27
+        },
+        "s5_cves_detected": [],
+        "ntia_score": 0.8571,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "alpine-3.18.9-x86-64",
+      "arch": "x86_64",
+      "pkg_mgr": "apk",
+      "kind": "alpine-rootfs-tar",
+      "crypto_providers": [
+        "openssl"
+      ],
+      "size_bytes": 3292753,
+      "sha256": "1d90362d504b1846",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 90,
+      "extract_ms": 298.4,
+      "software_observed": 14,
+      "crypto_observed": 14,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "alpine-baselayout@3.4.3(apk)",
+        "alpine-baselayout-data@3.4.3(apk)",
+        "alpine-keys@2.4(apk)",
+        "apk-tools@2.14.4(apk)",
+        "busybox@1.36.1(apk)",
+        "busybox-binsh@1.36.1(apk)",
+        "ca-certificates-bundle@20240226(apk)",
+        "libc-utils@0.7.2(apk)",
+        "musl@1.2.4(apk)",
+        "musl-utils@1.2.4(apk)"
+      ],
+      "sample_crypto": [
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:SHA-256",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:Blowfish",
+        "algorithm-symbol:AES-256-GCM"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 901.72,
+        "syft_declared_sw": 16,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 238.98,
+        "tribom_findings_on_syft_bom": 27,
+        "rule_counts": {
+          "S2": 1,
+          "C1": 14,
+          "C2": 10,
+          "C3": 1,
+          "X1": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 27
+        },
+        "s5_cves_detected": [],
+        "ntia_score": 0.8571,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "alpine-3.20.3-arm64",
+      "arch": "aarch64",
+      "pkg_mgr": "apk",
+      "kind": "alpine-rootfs-tar",
+      "crypto_providers": [
+        "openssl"
+      ],
+      "size_bytes": 3947906,
+      "sha256": "041fa34a81788242",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 87,
+      "extract_ms": 327.39,
+      "software_observed": 13,
+      "crypto_observed": 14,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "alpine-baselayout@3.6.5(apk)",
+        "alpine-baselayout-data@3.6.5(apk)",
+        "alpine-keys@2.4(apk)",
+        "apk-tools@2.14.4(apk)",
+        "busybox@1.36.1(apk)",
+        "busybox-binsh@1.36.1(apk)",
+        "ca-certificates-bundle@20240705(apk)",
+        "musl@1.2.5(apk)",
+        "musl-utils@1.2.5(apk)",
+        "openssl@3.3.2(apk)"
+      ],
+      "sample_crypto": [
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:SHA-256",
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:Blowfish",
+        "algorithm-symbol:AES-256-GCM"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 920.52,
+        "syft_declared_sw": 15,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 2,
+        "tribom_runtime_ms": 322.95,
+        "tribom_findings_on_syft_bom": 42,
+        "rule_counts": {
+          "S2": 1,
+          "C1": 14,
+          "C2": 10,
+          "C3": 1,
+          "A1": 6,
+          "A2": 2,
+          "X1": 1,
+          "X2": 6,
+          "X4": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 42
+        },
+        "s5_cves_detected": [],
+        "ntia_score": 0.8571,
+        "pqc_ready_ratio": 0.0
+      }
+    },
+    {
+      "artifact_id": "ubuntu-base-22.04.5-arm64",
+      "arch": "aarch64",
+      "pkg_mgr": "dpkg",
+      "kind": "ubuntu-rootfs-tar",
+      "crypto_providers": [
+        "openssl"
+      ],
+      "size_bytes": 27671306,
+      "sha256": "075d4abd2817a502",
+      "unpack_status": "AUTOMATED_CONFIRMED",
+      "files_scanned": 2615,
+      "extract_ms": 2544.95,
+      "software_observed": 101,
+      "crypto_observed": 12,
+      "ai_models_observed": 0,
+      "sample_software": [
+        "adduser@3.118ubuntu5(dpkg)",
+        "apt@2.4.13(dpkg)",
+        "base-files@12ubuntu4.7(dpkg)",
+        "base-passwd@3.5.52build1(dpkg)",
+        "bash@5.1(dpkg)",
+        "bsdutils@2.37.2(dpkg)",
+        "coreutils@8.32(dpkg)",
+        "dash@0.5.11+git20210903+057cd650a4ed(dpkg)",
+        "debconf@1.5.79ubuntu1(dpkg)",
+        "debianutils@5.5(dpkg)"
+      ],
+      "sample_crypto": [
+        "algorithm-symbol:MD5",
+        "algorithm-symbol:SHA-1",
+        "algorithm-symbol:DES",
+        "algorithm-symbol:3DES",
+        "algorithm-symbol:RC4",
+        "algorithm-symbol:Blowfish",
+        "algorithm-symbol:AES-256-GCM",
+        "algorithm-symbol:SHA-256",
+        "algorithm-symbol:ChaCha20-Poly1305",
+        "algorithm-symbol:DES"
+      ],
+      "syft_vendor_bom_audit": {
+        "syft_runtime_ms": 1031.76,
+        "syft_declared_sw": 102,
+        "syft_declared_cbom": 0,
+        "syft_declared_aibom": 0,
+        "tribom_runtime_ms": 1892.05,
+        "tribom_findings_on_syft_bom": 25,
+        "rule_counts": {
+          "S2": 1,
+          "S5": 3,
+          "C1": 12,
+          "C2": 8,
+          "X1": 1
+        },
+        "epistemic_breakdown": {
+          "AUTOMATED_CONFIRMED": 22,
+          "MANUAL_REVIEW_REQUIRED": 3
+        },
+        "s5_cves_detected": [
+          "openssl:(CVE-2022-3602)(MANUAL_REVIEW_REQUIRED)",
+          "openssl:(CVE-2023-0286)(MANUAL_REVIEW_REQUIRED)",
+          "openssl:(CVE-2023-0464)(MANUAL_REVIEW_REQUIRED)"
+        ],
+        "ntia_score": 0.8571,
+        "pqc_ready_ratio": null
+      }
+    }
+  ],
+  "real_world_edge_models": [
+    {
+      "name": "hello_world_int8.tflite",
+      "format": "tflite",
+      "size_bytes": 2704,
+      "sha256_prefix": "505ee4fae7fa46ab",
+      "architecture": null,
+      "opset_version": null,
+      "producer": null,
+      "license": null,
+      "required_runtimes": [
+        "tflite-runtime",
+        "tensorflow"
+      ],
+      "unsafe_opcodes": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "extract_batch_ms": 59.18
+    },
+    {
+      "name": "mnist-12.onnx",
+      "format": "onnx",
+      "size_bytes": 26143,
+      "sha256_prefix": "5c688690f8bacf66",
+      "architecture": null,
+      "opset_version": 12,
+      "producer": "CNTK",
+      "license": null,
+      "required_runtimes": [
+        "onnxruntime",
+        "openvino"
+      ],
+      "unsafe_opcodes": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "extract_batch_ms": 59.18
+    },
+    {
+      "name": "person_detect.tflite",
+      "format": "tflite",
+      "size_bytes": 300568,
+      "sha256_prefix": "808cfdfc0cf3a6fa",
+      "architecture": null,
+      "opset_version": null,
+      "producer": null,
+      "license": null,
+      "required_runtimes": [
+        "tflite-runtime",
+        "tensorflow"
+      ],
+      "unsafe_opcodes": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "extract_batch_ms": 59.18
+    },
+    {
+      "name": "squeezenet1.0-12.onnx",
+      "format": "onnx",
+      "size_bytes": 4952956,
+      "sha256_prefix": "dec81a8684617770",
+      "architecture": null,
+      "opset_version": 12,
+      "producer": "onnx-caffe2",
+      "license": null,
+      "required_runtimes": [
+        "onnxruntime",
+        "openvino"
+      ],
+      "unsafe_opcodes": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "extract_batch_ms": 59.18
+    },
+    {
+      "name": "stories15M-q4_0.gguf",
+      "format": "gguf",
+      "size_bytes": 19077344,
+      "sha256_prefix": "66967fbece6dbe97",
+      "architecture": null,
+      "opset_version": null,
+      "producer": null,
+      "license": null,
+      "required_runtimes": [
+        "llama.cpp"
+      ],
+      "unsafe_opcodes": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "extract_batch_ms": 59.18
+    },
+    {
+      "name": "tiny_gpt2.safetensors",
+      "format": "safetensors",
+      "size_bytes": 453864,
+      "sha256_prefix": "8111d5afb0715dbf",
+      "architecture": "pt",
+      "opset_version": null,
+      "producer": null,
+      "license": null,
+      "required_runtimes": [
+        "safetensors",
+        "pytorch",
+        "transformers"
+      ],
+      "unsafe_opcodes": [],
+      "epistemic": "AUTOMATED_CONFIRMED",
+      "extract_batch_ms": 59.18
+    }
+  ]
+}

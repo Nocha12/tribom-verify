@@ -79,7 +79,7 @@ PYTHONPATH=3_security_analysis/tribom-verify python3 benchmarks/eval_realworld_a
 
 - `examples/smart-edge-camera.vendor_bom.cdx.json` — a declared **unified CycloneDX 1.6 BOM** containing SBOM (`library`), CBOM (`cryptographic-asset`), and AI-BOM (`machine-learning-model`) components for the sample edge-AI camera.
 - `4_analysis_output/tribom-verify/example_run/` — the extracted device evidence (`device_evidence.json`) and the resulting verification report in JSON, Markdown, and SARIF 2.1.0, produced by `./pipeline_harness/tribom-verify/run.sh`.
-- `benchmarks/results/realworld-eval-v2.json` — full results of the 12-image multi-arch firmware corpus, 6 edge-AI models, and the Syft/Trivy baseline comparison reported in the paper.
+- `benchmarks/results/realworld-eval-v3.json` — full results of the 12-image multi-arch firmware corpus, 6 edge-AI models, and the Syft/Trivy baseline comparison. Finding counts in the paper come from v3 (CVE ranges audited against NVD CPE boundaries); `realworld-eval-v1/v2.json` are the earlier runs, kept for transparency (v2 is the source of the reported extraction timings).
 
 ## Baselines
 

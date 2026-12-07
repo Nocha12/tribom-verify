@@ -17,15 +17,15 @@
     },
     {
       "name": "dnsmasq",
-      "version": "2.78",
+      "version": "2.77",
       "source": "opkg",
       "path": "usr/lib/opkg/status",
       "license": "GPL-2.0-only",
-      "purl": "pkg:opkg/dnsmasq@2.78-1",
+      "purl": "pkg:opkg/dnsmasq@2.77-1",
       "epistemic": "AUTOMATED_CONFIRMED",
       "details": {
         "raw_name": "dnsmasq",
-        "raw_version": "2.78-1"
+        "raw_version": "2.77-1"
       }
     },
     {
@@ -83,7 +83,7 @@
       "signature_algorithm": "sha1WithRSAEncryption",
       "protocol_version": null,
       "cipher_suites": [],
-      "not_after": "Jan  6 05:48:42 2027 GMT",
+      "not_after": "Jan  6 08:13:20 2027 GMT",
       "is_expired": false,
       "is_self_signed": true,
       "is_deprecated": true,
@@ -207,5 +207,5 @@
   "unverifiable_notes": [],
   "manual_review_notes": [],
   "file_count": 7,
-  "total_bytes": 1916
+  "total_bytes": 2013
 }

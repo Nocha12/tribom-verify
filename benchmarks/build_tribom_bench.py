@@ -305,11 +305,11 @@ def build_all(out_dir: Path) -> List[str]:
     r = c / "rootfs"
     (r / "usr/lib/opkg").mkdir(parents=True)
     (r / "usr/lib/opkg/status").write_text(
-        "Package: dnsmasq\nVersion: 2.78-1\nLicense: GPL-2.0-only\n\n"
+        "Package: dnsmasq\nVersion: 2.77-1\nLicense: GPL-2.0-only\n\n"
         "Package: zlib\nVersion: 1.2.12-1\nLicense: Zlib\n\n"
     )
     bom = _base_bom("s5-cves", [
-        _sw("sw-dns", "dnsmasq", "2.78", "GPL-2.0-only", "pkg:opkg/dnsmasq@2.78-1"),
+        _sw("sw-dns", "dnsmasq", "2.77", "GPL-2.0-only", "pkg:opkg/dnsmasq@2.77-1"),
         _sw("sw-z", "zlib", "1.2.12", "Zlib", "pkg:opkg/zlib@1.2.12-1"),
     ], [{"ref": "sw-dns", "dependsOn": ["sw-z"]}])
     _write_case(out_dir, "sbom_s5_multi_cve", "sbom", {"bom.cdx.json": bom}, expected_rules=["S5"])

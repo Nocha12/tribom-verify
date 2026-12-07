@@ -5,11 +5,11 @@
   "bom_paths": [
     "1_analysis_object/tribom-verify/samples/smart-edge-camera/vendor_bom.cdx.json"
   ],
-  "runtime_ms": 13.32,
+  "runtime_ms": 15.57,
   "evidence_summary": {
     "unpack_status": "AUTOMATED_CONFIRMED",
     "files_scanned": 7,
-    "total_bytes": 1916,
+    "total_bytes": 2013,
     "software_observed": 4,
     "software_declared": 3,
     "crypto_observed": 3,
@@ -71,14 +71,14 @@
       "severity": "HIGH",
       "epistemic": "AUTOMATED_CONFIRMED",
       "title": "Missing software component in SBOM: dnsmasq",
-      "description": "Device evidence (opkg) detected 'dnsmasq' (version 2.78), which is absent from the declared SBOM.",
+      "description": "Device evidence (opkg) detected 'dnsmasq' (version 2.77), which is absent from the declared SBOM.",
       "component": "dnsmasq",
       "evidence_paths": [
         "usr/lib/opkg/status"
       ],
       "declared_value": null,
-      "observed_value": "2.78",
-      "remediation": "Add 'dnsmasq' (version 2.78) with purl and SPDX license to the SBOM.",
+      "observed_value": "2.77",
+      "remediation": "Add 'dnsmasq' (version 2.77) with purl and SPDX license to the SBOM.",
       "standards": [
         "NTIA-Minimum-Elements",
         "EU-CRA-Annex-I",
@@ -206,15 +206,15 @@
       "domain": "SBOM",
       "severity": "CRITICAL",
       "epistemic": "AUTOMATED_CONFIRMED",
-      "title": "Vulnerable component dnsmasq@2.78 (CVE-2017-14491)",
-      "description": "Observed 'dnsmasq' version 2.78 is affected by CVE-2017-14491: 2-byte heap-based buffer overflow in DNS response generation (fixed in >= 2.78.1).",
+      "title": "Vulnerable component dnsmasq@2.77 (CVE-2017-14491)",
+      "description": "Observed 'dnsmasq' version 2.77 is affected by CVE-2017-14491: 2-byte heap-based buffer overflow in DNS response generation (fixed in >= 2.78).",
       "component": "dnsmasq",
       "evidence_paths": [
         "usr/lib/opkg/status"
       ],
       "declared_value": "undeclared",
-      "observed_value": "2.78-1 (CVE-2017-14491)",
-      "remediation": "Upgrade 'dnsmasq' to version >= 2.78.1 or confirm distro backport patch status.",
+      "observed_value": "2.77-1 (CVE-2017-14491)",
+      "remediation": "Upgrade 'dnsmasq' to version >= 2.78 or confirm distro backport patch status.",
       "standards": [
         "FDA-524B",
         "EU-CRA-Annex-I",
@@ -226,14 +226,14 @@
       "domain": "SBOM",
       "severity": "HIGH",
       "epistemic": "AUTOMATED_CONFIRMED",
-      "title": "Vulnerable component dnsmasq@2.78 (CVE-2020-25681)",
-      "description": "Observed 'dnsmasq' version 2.78 is affected by CVE-2020-25681: DNSpooq heap-based buffer overflow in DNSSEC validation (fixed in >= 2.83).",
+      "title": "Vulnerable component dnsmasq@2.77 (CVE-2020-25681)",
+      "description": "Observed 'dnsmasq' version 2.77 is affected by CVE-2020-25681: DNSpooq heap-based buffer overflow in DNSSEC validation (fixed in >= 2.83).",
       "component": "dnsmasq",
       "evidence_paths": [
         "usr/lib/opkg/status"
       ],
       "declared_value": "undeclared",
-      "observed_value": "2.78-1 (CVE-2020-25681)",
+      "observed_value": "2.77-1 (CVE-2020-25681)",
       "remediation": "Upgrade 'dnsmasq' to version >= 2.83 or confirm distro backport patch status.",
       "standards": [
         "FDA-524B",
@@ -246,14 +246,14 @@
       "domain": "SBOM",
       "severity": "HIGH",
       "epistemic": "AUTOMATED_CONFIRMED",
-      "title": "Vulnerable component dnsmasq@2.78 (CVE-2023-28450)",
-      "description": "Observed 'dnsmasq' version 2.78 is affected by CVE-2023-28450: Default EDNS0 UDP packet size enables DNS cache poisoning (fixed in >= 2.90).",
+      "title": "Vulnerable component dnsmasq@2.77 (CVE-2023-28450)",
+      "description": "Observed 'dnsmasq' version 2.77 is affected by CVE-2023-28450: Default EDNS0 UDP packet size enables DNS cache poisoning (fixed in >= 2.90).",
       "component": "dnsmasq",
       "evidence_paths": [
         "usr/lib/opkg/status"
       ],
       "declared_value": "undeclared",
-      "observed_value": "2.78-1 (CVE-2023-28450)",
+      "observed_value": "2.77-1 (CVE-2023-28450)",
       "remediation": "Upgrade 'dnsmasq' to version >= 2.90 or confirm distro backport patch status.",
       "standards": [
         "FDA-524B",

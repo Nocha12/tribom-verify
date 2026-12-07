@@ -15,7 +15,7 @@
           "ruleId": "S1",
           "level": "error",
           "message": {
-            "text": "[AUTOMATED_CONFIRMED] Missing software component in SBOM: dnsmasq: Device evidence (opkg) detected 'dnsmasq' (version 2.78), which is absent from the declared SBOM."
+            "text": "[AUTOMATED_CONFIRMED] Missing software component in SBOM: dnsmasq: Device evidence (opkg) detected 'dnsmasq' (version 2.77), which is absent from the declared SBOM."
           },
           "locations": [
             {
@@ -186,7 +186,7 @@
           "ruleId": "S5",
           "level": "error",
           "message": {
-            "text": "[AUTOMATED_CONFIRMED] Vulnerable component dnsmasq@2.78 (CVE-2017-14491): Observed 'dnsmasq' version 2.78 is affected by CVE-2017-14491: 2-byte heap-based buffer overflow in DNS response generation (fixed in >= 2.78.1)."
+            "text": "[AUTOMATED_CONFIRMED] Vulnerable component dnsmasq@2.77 (CVE-2017-14491): Observed 'dnsmasq' version 2.77 is affected by CVE-2017-14491: 2-byte heap-based buffer overflow in DNS response generation (fixed in >= 2.78)."
           },
           "locations": [
             {
@@ -211,7 +211,7 @@
           "ruleId": "S5",
           "level": "error",
           "message": {
-            "text": "[AUTOMATED_CONFIRMED] Vulnerable component dnsmasq@2.78 (CVE-2020-25681): Observed 'dnsmasq' version 2.78 is affected by CVE-2020-25681: DNSpooq heap-based buffer overflow in DNSSEC validation (fixed in >= 2.83)."
+            "text": "[AUTOMATED_CONFIRMED] Vulnerable component dnsmasq@2.77 (CVE-2020-25681): Observed 'dnsmasq' version 2.77 is affected by CVE-2020-25681: DNSpooq heap-based buffer overflow in DNSSEC validation (fixed in >= 2.83)."
           },
           "locations": [
             {
@@ -236,7 +236,7 @@
           "ruleId": "S5",
           "level": "error",
           "message": {
-            "text": "[AUTOMATED_CONFIRMED] Vulnerable component dnsmasq@2.78 (CVE-2023-28450): Observed 'dnsmasq' version 2.78 is affected by CVE-2023-28450: Default EDNS0 UDP packet size enables DNS cache poisoning (fixed in >= 2.90)."
+            "text": "[AUTOMATED_CONFIRMED] Vulnerable component dnsmasq@2.77 (CVE-2023-28450): Observed 'dnsmasq' version 2.77 is affected by CVE-2023-28450: Default EDNS0 UDP packet size enables DNS cache poisoning (fixed in >= 2.90)."
           },
           "locations": [
             {
